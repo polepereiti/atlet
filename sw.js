@@ -1,4 +1,4 @@
-const CACHE_NAME = "atlet-v7";
+const CACHE_NAME = "atlet-v8";
 const ASSETS = [
   "./",
   "./index.html",
@@ -62,6 +62,12 @@ self.addEventListener("fetch", (event) => {
     || event.request.cache === "reload"
     || event.request.cache === "no-store";
   if (bypass) {
+    event.respondWith(fetchAndStore(event.request));
+    return;
+  }
+  const appShell = url.pathname.endsWith("/")
+    || /\.(html|js|css|json|webmanifest)$/.test(url.pathname);
+  if (appShell) {
     event.respondWith(fetchAndStore(event.request));
     return;
   }

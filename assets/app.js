@@ -21,8 +21,9 @@
     form: null,
   };
 
+  let loadedOk = true;
   let data = load();
-  save();
+  if (loadedOk) save();
   let restTimer = null;
   let restFrame = null;
   let wakeLock = null;
@@ -34,8 +35,9 @@
   }
 
   function load() {
+    let raw = null;
     try {
-      const raw = localStorage.getItem(STORE);
+      raw = localStorage.getItem(STORE);
       if (!raw) return emptyData();
       const parsed = JSON.parse(raw);
       const data = {
@@ -48,6 +50,10 @@
       migrateInventory(data);
       return data;
     } catch {
+      loadedOk = false;
+      if (raw) {
+        try { localStorage.setItem(STORE + "-corrupt", raw); } catch {}
+      }
       return emptyData();
     }
   }
@@ -57,7 +63,10 @@
   }
 
   function save() {
-    localStorage.setItem(STORE, JSON.stringify(data));
+    try {
+      localStorage.setItem(STORE, JSON.stringify(data));
+      loadedOk = true;
+    } catch {}
   }
 
   function esc(s) {
@@ -158,10 +167,14 @@
   }
 
   function lastExerciseSets(workoutId, exerciseId) {
-    const last = lastHistoryFor(workoutId);
-    if (!last) return [];
-    const ex = last.exercises.find((e) => e.exerciseId === exerciseId);
-    return ex ? ex.sets : [];
+    const rows = data.history
+      .filter((h) => h.workoutId === workoutId)
+      .sort((a, b) => (b.finishedAt || 0) - (a.finishedAt || 0) || String(b.date).localeCompare(String(a.date)));
+    for (const row of rows) {
+      const ex = row.exercises.find((e) => e.exerciseId === exerciseId);
+      if (ex && Array.isArray(ex.sets) && ex.sets.length) return ex.sets;
+    }
+    return [];
   }
 
   function allChartExercises() {
@@ -231,7 +244,8 @@
 
   function renderHome() {
     const charts = allChartExercises();
-    if (!ui.chartExerciseId && charts[0]) ui.chartExerciseId = charts[0].id;
+    if (charts.length && !charts.some((ex) => ex.id === ui.chartExerciseId)) ui.chartExerciseId = charts[0].id;
+    if (!charts.length) ui.chartExerciseId = null;
     const sessionBanner = data.session ? `
       <div class="banner">
         <div>Есть незавершённая тренировка «${esc(workoutById(data.session.workoutId)?.name || "тренировка")}».</div>
@@ -342,10 +356,15 @@
       ? exercises.map((ex) => renderExercise(ex, inSession)).join("")
       : `<div class="empty">Добавьте упражнения — названия задаёте сами.</div>`;
 
+    const otherSession = !!(data.session && data.session.workoutId !== w.id);
     const actions = inSession ? `
       <div class="session-bar">
         <button class="primary" data-act="finish-session">Завершить тренировку</button>
         <button class="danger" data-act="cancel-session">Отменить тренировку</button>
+      </div>` : otherSession ? `
+      <div class="banner">
+        <div>Сначала закончите или отмените текущую тренировку.</div>
+        <button class="primary" data-act="resume-session">Продолжить текущую</button>
       </div>` : `
       <div class="home-actions">
         <button class="primary" data-act="start-session" ${w.exercises.length ? "" : "disabled"}>Начать тренировку</button>
@@ -626,7 +645,18 @@
   }
 
   function startSession(workout) {
-    const last = lastHistoryFor(workout.id);
+    if (!workout) return;
+    if (data.session) {
+      ui.confirm = {
+        title: "Есть незавершённая тренировка",
+        text: "Сначала продолжите, завершите или отмените текущий заход.",
+        yes: "Продолжить",
+        no: "Закрыть",
+        action: "resume-session",
+      };
+      render();
+      return;
+    }
     data.session = {
       workoutId: workout.id,
       startedAt: Date.now(),
@@ -785,8 +815,13 @@
     } catch {}
   }
 
+  async function releaseWake() {
+    try { await wakeLock?.release(); } catch {}
+    wakeLock = null;
+  }
+
   function openPad(exId, setId, field) {
-    const inSession = !!data.session;
+    const inSession = !!(data.session && data.session.workoutId === ui.workoutId);
     const host = inSession ? sessionExercise(exId) : currentWorkout()?.exercises.find((e) => e.id === exId);
     const set = host?.sets.find((s) => s.id === setId);
     if (!set) return;
@@ -827,6 +862,7 @@
 
   function finishSession() {
     const session = data.session;
+    if (!session) return;
     const w = workoutById(session.workoutId);
     if (!w) return;
     const doneSets = session.exercises.flatMap((ex) => ex.sets.filter((s) => s.done));
@@ -894,6 +930,7 @@
     ui.rest = null;
     ui.reorder = false;
     save();
+    releaseWake();
     ui.view = "home";
     ui.workoutId = null;
     render();
@@ -1037,7 +1074,8 @@
     if (act === "rename-exercise") {
       e.stopPropagation();
       const w = currentWorkout();
-      const ex = w.exercises.find((x) => x.id === actEl.dataset.id);
+      const ex = w?.exercises.find((x) => x.id === actEl.dataset.id);
+      if (!ex) return;
       ui.form = "exercise";
       ui.formData = {
         id: ex.id,
@@ -1159,19 +1197,34 @@
       const c = ui.confirm;
       ui.confirm = null;
       if (c.action === "finish-session") return finishSession();
+      if (c.action === "resume-session") {
+        if (!data.session) {
+          render();
+          return;
+        }
+        ui.workoutId = data.session.workoutId;
+        ui.view = "workout";
+        requestWake();
+        render();
+        return;
+      }
       if (c.action === "cancel-session") {
         data.session = null;
         stopRestLoop();
         ui.rest = null;
         ui.reorder = false;
         save();
+        releaseWake();
         ui.view = "home";
         render();
         return;
       }
       if (c.action === "delete-workout") {
         data.workouts = data.workouts.filter((w) => w.id !== ui.workoutId);
-        if (data.session?.workoutId === ui.workoutId) data.session = null;
+        if (data.session?.workoutId === ui.workoutId) {
+          data.session = null;
+          releaseWake();
+        }
         save();
         ui.view = "home";
         render();
