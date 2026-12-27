@@ -51,6 +51,7 @@
         imported: parsed.imported && typeof parsed.imported === "object" ? parsed.imported : {},
       };
       migrateInventory(data);
+      seedSetWeights(data);
       return data;
     } catch {
       loadedOk = false;
@@ -94,6 +95,35 @@
 
   function multiplier(inventory) {
     return inventoryKind(inventory) === "paired" ? 2 : 1;
+  }
+
+  function lastExerciseSetsFrom(store, workoutId, exerciseId) {
+    const rows = (store.history || [])
+      .filter((h) => h.workoutId === workoutId)
+      .sort((a, b) => (b.finishedAt || 0) - (a.finishedAt || 0) || String(b.date).localeCompare(String(a.date)));
+    for (const row of rows) {
+      const ex = (row.exercises || []).find((e) => e.exerciseId === exerciseId);
+      if (ex && Array.isArray(ex.sets) && ex.sets.length) return ex.sets;
+    }
+    return [];
+  }
+
+  function seedSetWeights(store) {
+    for (const w of store.workouts || []) {
+      for (const ex of w.exercises || []) {
+        const prevSets = lastExerciseSetsFrom(store, w.id, ex.id);
+        for (const [i, s] of (ex.sets || []).entries()) {
+          if (s.weight == null) s.weight = prevSets[i]?.weight ?? ex.workingWeight ?? null;
+          if (s.reps == null && prevSets[i]?.reps != null) s.reps = prevSets[i].reps;
+        }
+      }
+    }
+  }
+
+  function plannedWorkingWeight(ex) {
+    const weights = (ex.sets || []).map((s) => s.weight).filter((v) => v != null);
+    if (weights.length) return Math.max(...weights);
+    return ex.workingWeight ?? null;
   }
 
   function migrateInventory(store) {
@@ -349,7 +379,7 @@
       </section>
       <p class="tiny" style="margin-top:18px">
         <button class="linkish" data-act="refresh-app">Обновить с сайта</button>
-        · сборка 17
+        · сборка 18
       </p>
     `;
   }
@@ -457,7 +487,7 @@
         <button type="button" class="ex-head" data-act="ex-head" data-id="${ex.id}" aria-label="${esc(ex.name)}">
           <div>
             <h3>${esc(ex.name)}</h3>
-            <div class="meta">${inSession ? `${sets.filter((s) => s.done).length}/${sets.length} подходов · ${esc(inventoryLabel(ex))}` : `${sets.length} подх. · ${esc(inventoryLabel(ex))} · ${fmtNum(ex.workingWeight)} кг`}</div>
+            <div class="meta">${inSession ? `${sets.filter((s) => s.done).length}/${sets.length} подходов · ${esc(inventoryLabel(ex))}` : `${sets.length} подх. · ${esc(inventoryLabel(ex))} · ${fmtNum(plannedWorkingWeight(ex))} кг`}</div>
           </div>
           <span class="ex-edit" data-act="rename-exercise" data-id="${ex.id}" role="button" aria-label="Изменить упражнение">✎</span>
         </button>
@@ -477,7 +507,7 @@
     const prev = (prevWeight != null || prevReps != null)
       ? `<span class="prev">пред. <b>${fmtNum(prevWeight)}×${fmtNum(prevReps)}</b></span>`
       : `<span class="prev">пред. —</span>`;
-    const shownWeight = s.weight ?? ex.workingWeight ?? prevWeight;
+    const shownWeight = s.weight ?? prevWeight ?? ex.workingWeight;
     const shownReps = s.reps ?? prevReps;
     const wPh = shownWeight == null;
     const rPh = shownReps == null;
@@ -812,7 +842,7 @@
               id: ps.id || uid(),
               prevWeight: prev?.weight ?? null,
               prevReps: prev?.reps ?? null,
-              weight: ps.weight ?? ex.workingWeight ?? prev?.weight ?? null,
+              weight: ps.weight ?? prev?.weight ?? ex.workingWeight ?? null,
               reps: ps.reps ?? prev?.reps ?? null,
               restSeconds: ps.restSeconds ?? prev?.restSeconds ?? 90,
               done: false,
@@ -967,7 +997,7 @@
     const prev = lastExerciseSets(ui.workoutId, exId)[setIndex];
     let draft = "";
     if (field === "weight") {
-      const weight = set.weight ?? host.workingWeight ?? set.prevWeight ?? prev?.weight ?? null;
+      const weight = set.weight ?? set.prevWeight ?? prev?.weight ?? host.workingWeight ?? null;
       draft = weight == null ? "" : String(weight).replace(".", ",");
     }
     if (field === "reps") {
@@ -988,7 +1018,7 @@
     if (set) {
       if (field === "weight") {
         set.weight = numOrNull(draft);
-        if (!inSession && set.weight != null) host.workingWeight = set.weight;
+        host.workingWeight = plannedWorkingWeight(host);
       }
       if (field === "reps") set.reps = draft === "" ? null : Math.max(0, parseInt(draft, 10) || 0);
       if (field === "rest") set.restSeconds = parseRestDraft(draft);
@@ -1075,7 +1105,12 @@
         inventory: inventoryKind(ex.inventory),
         inventoryNote: ex.inventoryNote || "",
         workingWeight: best ? best.weight : ex.workingWeight,
-        sets: ex.sets.map((s) => ({ id: s.id, restSeconds: s.restSeconds || 90 })),
+        sets: ex.sets.map((s) => ({
+          id: s.id,
+          restSeconds: s.restSeconds || 90,
+          weight: s.weight ?? null,
+          reps: s.reps ?? null,
+        })),
       };
     });
 
@@ -1105,7 +1140,7 @@
         id: uid(),
         prevWeight: prev?.weight ?? null,
         prevReps: prev?.reps ?? null,
-        weight: ex.workingWeight ?? last?.weight ?? prev?.weight ?? null,
+        weight: last?.weight ?? prev?.weight ?? ex.workingWeight ?? null,
         reps: last?.reps ?? prev?.reps ?? null,
         restSeconds: last?.restSeconds ?? prev?.restSeconds ?? 90,
         done: false,
@@ -1623,6 +1658,7 @@
         if (!known.has(row.id)) data.history.push(row);
       }
       migrateInventory(data);
+      seedSetWeights(data);
       data.imported = { ...(data.imported || {}), oldJournal: true };
       save();
       if (ui.view === "home") render();
