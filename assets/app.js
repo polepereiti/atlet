@@ -19,6 +19,7 @@
     dragId: null,
     confirm: null,
     form: null,
+    finishPressedAt: null,
   };
 
   let loadedOk = true;
@@ -26,6 +27,7 @@
   if (loadedOk) save();
   let restTimer = null;
   let restFrame = null;
+  let sessionClockTimer = null;
   let wakeLock = null;
   let press = null;
   let audioCtx = null;
@@ -140,6 +142,50 @@
     return `${d}.${m}`;
   }
 
+  function formatWorkoutClock(ms) {
+    const total = Math.max(0, Math.floor((ms || 0) / 1000));
+    const h = Math.floor(total / 3600);
+    const m = Math.floor((total % 3600) / 60);
+    const s = total % 60;
+    const mm = String(m).padStart(2, "0");
+    const ss = String(s).padStart(2, "0");
+    return h ? `${h}:${mm}:${ss}` : `${m}:${ss}`;
+  }
+
+  function sessionElapsedMs(now = Date.now()) {
+    if (!data.session?.startedAt) return 0;
+    const end = ui.finishPressedAt || now;
+    return Math.max(0, end - data.session.startedAt);
+  }
+
+  function historyDurationLabel(h) {
+    if (h?.durationMs != null) return formatWorkoutClock(h.durationMs);
+    if (h?.startedAt && h?.finishedAt && h.finishedAt > h.startedAt && h.startedAt > 1e11) {
+      return formatWorkoutClock(h.finishedAt - h.startedAt);
+    }
+    if (h?.durationMin) return `${h.durationMin} мин`;
+    return "";
+  }
+
+  function paintSessionClock() {
+    const el = document.getElementById("sessionClock");
+    if (el) el.textContent = formatWorkoutClock(sessionElapsedMs());
+  }
+
+  function stopSessionClock() {
+    if (sessionClockTimer) {
+      clearInterval(sessionClockTimer);
+      sessionClockTimer = null;
+    }
+  }
+
+  function startSessionClock() {
+    stopSessionClock();
+    if (!data.session || ui.view !== "workout" || data.session.workoutId !== ui.workoutId) return;
+    paintSessionClock();
+    sessionClockTimer = setInterval(paintSessionClock, 250);
+  }
+
   function numOrNull(v) {
     if (v === "" || v === null || v === undefined) return null;
     const n = Number(String(v).replace(",", "."));
@@ -240,6 +286,7 @@
     window.scrollTo(0, y);
     if (ui.view === "home") drawCharts();
     if (ui.rest) tickRest(false);
+    startSessionClock();
   }
 
   function renderHome() {
@@ -357,20 +404,30 @@
       : `<div class="empty">Добавьте упражнения — названия задаёте сами.</div>`;
 
     const otherSession = !!(data.session && data.session.workoutId !== w.id);
-    const actions = inSession ? `
-      <div class="session-bar">
-        <button class="primary" data-act="finish-session">Завершить тренировку</button>
-        <button class="danger" data-act="cancel-session">Отменить тренировку</button>
-      </div>` : otherSession ? `
+    const startBar = inSession ? "" : otherSession ? `
       <div class="banner">
         <div>Сначала закончите или отмените текущую тренировку.</div>
         <button class="primary" data-act="resume-session">Продолжить текущую</button>
       </div>` : `
-      <div class="home-actions">
+      <div class="start-bar">
         <button class="primary" data-act="start-session" ${w.exercises.length ? "" : "disabled"}>Начать тренировку</button>
       </div>`;
+    const actions = inSession ? `
+      <div class="session-bar">
+        <button class="primary" data-act="finish-session">Завершить тренировку</button>
+        <button class="danger" data-act="cancel-session">Отменить тренировку</button>
+      </div>` : "";
+
+    const clock = inSession ? `
+      <div class="session-clock">
+        <div>
+          <p class="kicker">время тренировки</p>
+          <b id="sessionClock">${formatWorkoutClock(sessionElapsedMs())}</b>
+        </div>
+      </div>` : "";
 
     return `
+      ${clock}
       <button class="back" data-act="go-home">← На главную</button>
       <header class="top" style="margin-top:10px">
         <div>
@@ -379,6 +436,7 @@
         </div>
         <button class="icon-btn" data-act="edit-workout" aria-label="Изменить">✎</button>
       </header>
+      ${startBar}
       ${hint}
       <section class="section">
         <div class="section-h"><span>Упражнения</span></div>
@@ -399,7 +457,7 @@
             <h3>${esc(ex.name)}</h3>
             <div class="meta">${inSession ? `${sets.filter((s) => s.done).length}/${sets.length} подходов · ${esc(inventoryLabel(ex))}` : `${sets.length} подх. · ${esc(inventoryLabel(ex))} · ${fmtNum(ex.workingWeight)} кг`}</div>
           </div>
-          ${inSession ? "" : `<span class="linkish" data-act="rename-exercise" data-id="${ex.id}">имя</span>`}
+          ${inSession ? "" : `<span class="ex-edit" data-act="rename-exercise" data-id="${ex.id}" role="button" aria-label="Изменить упражнение">✎</span>`}
         </button>
         <div class="ex-body">
           ${setsHtml}
@@ -417,29 +475,31 @@
     const prev = (prevWeight != null || prevReps != null)
       ? `<span class="prev">пред. <b>${fmtNum(prevWeight)}×${fmtNum(prevReps)}</b></span>`
       : `<span class="prev">пред. —</span>`;
-    const wPh = s.weight == null;
-    const rPh = s.reps == null;
+    const shownWeight = s.weight ?? (!inSession ? (ex.workingWeight ?? prevWeight) : null);
+    const shownReps = s.reps ?? (!inSession ? prevReps : null);
+    const wPh = shownWeight == null;
+    const rPh = shownReps == null;
     return `
       <div class="set ${s.done ? "done" : ""}">
         <div class="set-top">
           <span class="set-n">подход ${i + 1}</span>
           ${prev}
         </div>
-        <div class="fields">
-          <button class="num ${wPh ? "placeholder" : ""}" data-act="open-pad" data-ex="${ex.id}" data-set="${s.id}" data-field="weight" ${!inSession || s.done ? "disabled" : ""}>
+        <div class="fields ${s.done ? "" : "has-complete"}">
+          <button class="num ${wPh ? "placeholder" : ""}" data-act="open-pad" data-ex="${ex.id}" data-set="${s.id}" data-field="weight" ${s.done ? "disabled" : ""}>
             <small>рабочий вес, кг</small>
-            <b>${wPh ? "—" : fmtNum(s.weight)}</b>
+            <b>${wPh ? "—" : fmtNum(shownWeight)}</b>
           </button>
-          <button class="num ${rPh ? "placeholder" : ""}" data-act="open-pad" data-ex="${ex.id}" data-set="${s.id}" data-field="reps" ${!inSession || s.done ? "disabled" : ""}>
+          <button class="num ${rPh ? "placeholder" : ""}" data-act="open-pad" data-ex="${ex.id}" data-set="${s.id}" data-field="reps" ${s.done ? "disabled" : ""}>
             <small>повторы</small>
-            <b>${rPh ? "—" : fmtNum(s.reps)}</b>
+            <b>${rPh ? "—" : fmtNum(shownReps)}</b>
           </button>
+          ${s.done ? "" : `<button class="complete complete-set" data-act="complete-set" data-ex="${ex.id}" data-set="${s.id}" aria-label="Завершить подход">✓</button>`}
         </div>
         <div class="rest-line">
           <button class="rest-btn" data-act="open-pad" data-ex="${ex.id}" data-set="${s.id}" data-field="rest" ${s.done ? "disabled" : ""}>отдых ${restLabel(s.restSeconds)}</button>
-          ${inSession && !s.done ? "" : (s.done ? `<span class="tiny">сделан</span>` : "")}
+          ${s.done ? `<span class="tiny">сделан</span>` : ""}
         </div>
-        ${inSession && !s.done ? `<button class="complete" data-act="complete-set" data-ex="${ex.id}" data-set="${s.id}">Завершить подход</button>` : ""}
       </div>
     `;
   }
@@ -526,7 +586,7 @@
           ${items.map((h) => `
             <div class="hist-row">
               <strong>${esc(h.workoutName)}</strong>
-              <div class="meta">общий вес ${fmtNum(h.totalVolume)} кг${h.durationMin ? ` · ${h.durationMin} мин` : ""}</div>
+              <div class="meta">общий вес ${fmtNum(h.totalVolume)} кг${historyDurationLabel(h) ? ` · ${historyDurationLabel(h)}` : ""}</div>
               ${h.exercises.map((ex) => {
                 const best = ex.bestSet;
                 return `<div class="tiny" style="margin-top:6px">${esc(ex.name)} · ${esc(inventoryLabel(ex))} · ${ex.sets.length} подх. · лучший сет ${best ? `${fmtNum(best.weight)}×${fmtNum(best.reps)}` : "—"}</div>`;
@@ -673,7 +733,7 @@
             const prev = prevSets[i];
             const weight = ex.workingWeight ?? prev?.weight ?? null;
             return {
-              id: uid(),
+              id: ps.id || uid(),
               prevWeight: prev?.weight ?? null,
               prevReps: prev?.reps ?? null,
               weight,
@@ -688,11 +748,25 @@
     save();
     ui.view = "workout";
     ui.workoutId = workout.id;
+    ui.finishPressedAt = null;
     requestWake();
     render();
   }
 
+  function ensureSession() {
+    if (data.session && data.session.workoutId === ui.workoutId) return true;
+    if (data.session) {
+      startSession(currentWorkout());
+      return false;
+    }
+    const workout = currentWorkout();
+    if (!workout || !workout.exercises.length) return false;
+    startSession(workout);
+    return !!(data.session && data.session.workoutId === ui.workoutId);
+  }
+
   function completeSet(exId, setId) {
+    if (!ensureSession()) return;
     const ex = sessionExercise(exId);
     const set = ex?.sets.find((s) => s.id === setId);
     if (!set || set.done) return;
@@ -821,6 +895,7 @@
   }
 
   function openPad(exId, setId, field) {
+    if ((field === "weight" || field === "reps") && !ensureSession()) return;
     const inSession = !!(data.session && data.session.workoutId === ui.workoutId);
     const host = inSession ? sessionExercise(exId) : currentWorkout()?.exercises.find((e) => e.id === exId);
     const set = host?.sets.find((s) => s.id === setId);
@@ -901,13 +976,18 @@
     }).filter((ex) => ex.sets.length);
 
     const totalVolume = exercises.reduce((a, ex) => a + ex.volume, 0);
+    const finishedAt = ui.finishPressedAt || Date.now();
+    const startedAt = session.startedAt || finishedAt;
+    const durationMs = Math.max(0, finishedAt - startedAt);
     data.history.push({
       id: uid(),
       workoutId: w.id,
       workoutName: w.name,
       date: todayISO(),
-      startedAt: session.startedAt,
-      finishedAt: Date.now(),
+      startedAt,
+      finishedAt,
+      durationMs,
+      durationMin: Math.max(0, Math.round(durationMs / 60000)),
       totalVolume,
       exercises,
     });
@@ -926,7 +1006,9 @@
     });
 
     data.session = null;
+    ui.finishPressedAt = null;
     stopRestLoop();
+    stopSessionClock();
     ui.rest = null;
     ui.reorder = false;
     save();
@@ -1168,6 +1250,19 @@
       return;
     }
     if (act === "finish-session") {
+      const doneSets = data.session?.exercises.flatMap((ex) => ex.sets.filter((s) => s.done)) || [];
+      if (!doneSets.length) {
+        ui.confirm = {
+          title: "Нет подходов",
+          text: "Завершите хотя бы один подход или отмените тренировку.",
+          yes: "Понятно",
+          no: "Закрыть",
+          action: "noop",
+        };
+        render();
+        return;
+      }
+      ui.finishPressedAt = Date.now();
       ui.confirm = {
         title: "Завершить тренировку?",
         text: "Рабочие веса обновятся, порядок упражнений сохранится.",
@@ -1190,6 +1285,7 @@
     }
     if (act === "confirm-no") {
       ui.confirm = null;
+      ui.finishPressedAt = null;
       render();
       return;
     }
@@ -1210,7 +1306,9 @@
       }
       if (c.action === "cancel-session") {
         data.session = null;
+        ui.finishPressedAt = null;
         stopRestLoop();
+        stopSessionClock();
         ui.rest = null;
         ui.reorder = false;
         save();
@@ -1383,6 +1481,7 @@
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "visible" && data.session) requestWake();
     if (ui.rest) tickRest(true);
+    if (data.session) paintSessionClock();
   });
 
   if (data.session) {
@@ -1413,7 +1512,7 @@
 
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("./sw.js").catch(() => {});
+      navigator.serviceWorker.register("./sw.js").then((reg) => reg.update()).catch(() => {});
     });
   }
 })();
