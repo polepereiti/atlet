@@ -20,6 +20,7 @@
     confirm: null,
     form: null,
     finishPressedAt: null,
+    chartInspect: null,
   };
 
   let loadedOk = true;
@@ -348,7 +349,7 @@
       </section>
       <p class="tiny" style="margin-top:18px">
         <button class="linkish" data-act="refresh-app">Обновить с сайта</button>
-        · сборка 12
+        · сборка 14
       </p>
     `;
   }
@@ -624,12 +625,13 @@
 
   function drawCharts() {
     const id = ui.chartExerciseId;
-    drawChart(document.getElementById("chartVolume"), id ? seriesFor(id, "volume") : [], "#e5a13e");
-    drawChart(document.getElementById("chartWork"), id ? seriesFor(id, "work") : [], "#f4f1ea");
+    drawChart(document.getElementById("chartVolume"), id ? seriesFor(id, "volume") : []);
+    drawChart(document.getElementById("chartWork"), id ? seriesFor(id, "work") : []);
   }
 
-  function drawChart(canvas, points, color) {
+  function drawChart(canvas, points) {
     if (!canvas) return;
+    const color = "#e5a13e";
     const dpr = window.devicePixelRatio || 1;
     const cssW = canvas.clientWidth || 320;
     const cssH = 180;
@@ -641,6 +643,8 @@
     const pad = { l: 36, r: 10, t: 12, b: 28 };
     const w = cssW - pad.l - pad.r;
     const h = cssH - pad.t - pad.b;
+    const xAt = (i) => pad.l + (points.length === 1 ? w / 2 : (i / (points.length - 1)) * w);
+    canvas._chart = { points, pad, w, h, cssW, cssH, xAt };
     ctx.strokeStyle = "#1d2b35";
     ctx.lineWidth = 1;
     ctx.beginPath();
@@ -656,12 +660,23 @@
     }
     const maxV = Math.max(...points.map((p) => p.value), 1);
     const minV = 0;
-    const xAt = (i) => pad.l + (points.length === 1 ? w / 2 : (i / (points.length - 1)) * w);
     const yAt = (v) => pad.t + h - ((v - minV) / (maxV - minV)) * h;
     ctx.fillStyle = "#b7b3aa";
     ctx.font = "10px IBM Plex Mono, monospace";
     ctx.fillText(String(maxV % 1 ? maxV.toFixed(1).replace(".", ",") : maxV), 4, pad.t + 8);
     ctx.fillText("0", 4, pad.t + h);
+    ctx.beginPath();
+    points.forEach((p, i) => {
+      const x = xAt(i);
+      const y = yAt(p.value);
+      if (i === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    });
+    ctx.lineTo(xAt(points.length - 1), pad.t + h);
+    ctx.lineTo(xAt(0), pad.t + h);
+    ctx.closePath();
+    ctx.fillStyle = "rgba(229, 161, 62, 0.28)";
+    ctx.fill();
     ctx.strokeStyle = color;
     ctx.lineWidth = 2;
     ctx.beginPath();
@@ -672,6 +687,17 @@
       else ctx.lineTo(x, y);
     });
     ctx.stroke();
+    const inspect = ui.chartInspect?.id === canvas.id ? points[ui.chartInspect.index] : null;
+    const inspectIndex = inspect ? ui.chartInspect.index : -1;
+    if (inspect) {
+      const x = xAt(inspectIndex);
+      ctx.strokeStyle = "rgba(240, 195, 124, 0.95)";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(x, pad.t);
+      ctx.lineTo(x, pad.t + h);
+      ctx.stroke();
+    }
     const labelIdx = new Set([0, points.length - 1]);
     if (points.length > 2) {
       const slots = Math.min(4, points.length - 2);
@@ -683,7 +709,7 @@
       const y = yAt(p.value);
       ctx.fillStyle = color;
       ctx.beginPath();
-      ctx.arc(x, y, 3.2, 0, Math.PI * 2);
+      ctx.arc(x, y, i === inspectIndex ? 4.4 : 3.2, 0, Math.PI * 2);
       ctx.fill();
       if (!labelIdx.has(i)) return;
       const label = formatShort(p.date);
@@ -696,6 +722,55 @@
       ctx.fillText(label, lx, cssH - 8);
       lastLabelX = lx;
     });
+    if (inspect) {
+      const x = xAt(inspectIndex);
+      const y = yAt(inspect.value);
+      const line1 = formatDate(inspect.date);
+      const line2 = `${fmtNum(inspect.value)} кг`;
+      ctx.font = "11px Golos Text, sans-serif";
+      const boxW = Math.max(ctx.measureText(line1).width, ctx.measureText(line2).width) + 16;
+      const boxH = 36;
+      let boxX = x + 8;
+      if (boxX + boxW > cssW - 4) boxX = x - boxW - 8;
+      boxX = Math.max(4, boxX);
+      let boxY = Math.max(4, y - boxH - 8);
+      ctx.fillStyle = "rgba(8, 12, 16, 0.92)";
+      ctx.strokeStyle = "rgba(229, 161, 62, 0.7)";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      if (ctx.roundRect) ctx.roundRect(boxX, boxY, boxW, boxH, 8);
+      else ctx.rect(boxX, boxY, boxW, boxH);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = "#f0c37c";
+      ctx.fillText(line1, boxX + 8, boxY + 14);
+      ctx.fillStyle = "#f4f1ea";
+      ctx.fillText(line2, boxX + 8, boxY + 28);
+    }
+  }
+
+  function chartCanvasFromEvent(e) {
+    const canvas = e.target.closest?.("canvas");
+    if (!canvas || (canvas.id !== "chartVolume" && canvas.id !== "chartWork")) return null;
+    return canvas;
+  }
+
+  function updateChartInspect(canvas, clientX) {
+    const meta = canvas._chart;
+    if (!meta?.points.length) return;
+    const rect = canvas.getBoundingClientRect();
+    const x = ((clientX - rect.left) / rect.width) * meta.cssW;
+    let best = 0;
+    let bestDist = Infinity;
+    meta.points.forEach((_, i) => {
+      const dist = Math.abs(meta.xAt(i) - x);
+      if (dist < bestDist) {
+        bestDist = dist;
+        best = i;
+      }
+    });
+    ui.chartInspect = { id: canvas.id, index: best };
+    drawCharts();
   }
 
   function openWorkoutForm(existing) {
@@ -1416,8 +1491,39 @@
   function onChange(e) {
     if (e.target.matches("select[data-act='chart-ex']")) {
       ui.chartExerciseId = e.target.value;
+      ui.chartInspect = null;
       drawCharts();
     }
+  }
+
+  let chartPointerId = null;
+
+  function onChartPointerDown(e) {
+    if (ui.view !== "home") return;
+    const canvas = chartCanvasFromEvent(e);
+    if (!canvas) {
+      if (ui.chartInspect) {
+        ui.chartInspect = null;
+        drawCharts();
+      }
+      return;
+    }
+    chartPointerId = canvas.id;
+    canvas.setPointerCapture?.(e.pointerId);
+    updateChartInspect(canvas, e.clientX);
+    e.preventDefault();
+  }
+
+  function onChartPointerMove(e) {
+    if (!chartPointerId) return;
+    const canvas = document.getElementById(chartPointerId);
+    if (!canvas) return;
+    updateChartInspect(canvas, e.clientX);
+    e.preventDefault();
+  }
+
+  function onChartPointerUp() {
+    chartPointerId = null;
   }
 
   function onPointerDown(e) {
@@ -1485,6 +1591,10 @@
 
   document.addEventListener("click", onClick);
   document.addEventListener("change", onChange);
+  document.addEventListener("pointerdown", onChartPointerDown);
+  document.addEventListener("pointermove", onChartPointerMove);
+  document.addEventListener("pointerup", onChartPointerUp);
+  document.addEventListener("pointercancel", onChartPointerUp);
   document.addEventListener("pointerdown", onPointerDown);
   document.addEventListener("pointermove", onPointerMove);
   document.addEventListener("pointerup", onPointerUp);

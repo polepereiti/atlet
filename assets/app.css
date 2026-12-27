@@ -434,6 +434,7 @@ body.in-session #app {
   width: 100%;
   height: 180px;
   display: block;
+  touch-action: none;
 }
 
 .chart-tabs {
