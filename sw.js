@@ -1,10 +1,11 @@
-const CACHE_NAME = "atlet-v2";
+const CACHE_NAME = "atlet-v7";
 const ASSETS = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
   "./assets/app.css",
   "./assets/app.js",
+  "./assets/journal-old.json",
   "./assets/fonts.css",
   "./assets/fonts/golos-text-400-1fe88e.woff2",
   "./assets/fonts/golos-text-400-4d6616.woff2",
@@ -16,14 +17,6 @@ const ASSETS = [
   "./assets/fonts/ibm-plex-mono-400-ecf192.woff2",
   "./assets/fonts/ibm-plex-mono-500-bee221.woff2",
   "./assets/fonts/ibm-plex-mono-500-d344d6.woff2",
-  "./assets/fonts/lora-400-5d99ab.woff2",
-  "./assets/fonts/lora-400-f54ff8.woff2",
-  "./assets/fonts/lora-400i-711f0d.woff2",
-  "./assets/fonts/lora-400i-c3d935.woff2",
-  "./assets/fonts/lora-500-5d99ab.woff2",
-  "./assets/fonts/lora-500-f54ff8.woff2",
-  "./assets/fonts/lora-600-5d99ab.woff2",
-  "./assets/fonts/lora-600-f54ff8.woff2",
   "./assets/icons/apple-touch-icon.png",
   "./assets/icons/icon-192.png",
   "./assets/icons/icon-512.png"

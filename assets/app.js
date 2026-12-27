@@ -22,9 +22,12 @@
   };
 
   let data = load();
+  save();
   let restTimer = null;
+  let restFrame = null;
   let wakeLock = null;
   let press = null;
+  let audioCtx = null;
 
   function uid() {
     return (crypto.randomUUID && crypto.randomUUID()) || ("id-" + Date.now() + "-" + Math.random().toString(16).slice(2));
@@ -35,19 +38,22 @@
       const raw = localStorage.getItem(STORE);
       if (!raw) return emptyData();
       const parsed = JSON.parse(raw);
-      return {
+      const data = {
         version: 1,
         workouts: Array.isArray(parsed.workouts) ? parsed.workouts : [],
         history: Array.isArray(parsed.history) ? parsed.history : [],
         session: parsed.session || null,
+        imported: parsed.imported && typeof parsed.imported === "object" ? parsed.imported : {},
       };
+      migrateInventory(data);
+      return data;
     } catch {
       return emptyData();
     }
   }
 
   function emptyData() {
-    return { version: 1, workouts: [], history: [], session: null };
+    return { version: 1, workouts: [], history: [], session: null, imported: {} };
   }
 
   function save() {
@@ -64,14 +70,50 @@
     return data.workouts.find((w) => w.id === id) || null;
   }
 
-  function inventoryLabel(w) {
-    if (!w) return "";
-    const kind = w.inventory === "paired" ? "парный" : "одиночный";
-    return w.inventoryNote ? `${kind} · ${w.inventoryNote}` : kind;
+  function inventoryKind(value) {
+    return value === "single" ? "single" : "paired";
+  }
+
+  function inventoryLabel(item) {
+    if (!item) return "";
+    const kind = inventoryKind(item.inventory) === "paired" ? "парный" : "одиночный";
+    return item.inventoryNote ? `${kind} · ${item.inventoryNote}` : kind;
   }
 
   function multiplier(inventory) {
-    return inventory === "paired" ? 2 : 1;
+    return inventoryKind(inventory) === "paired" ? 2 : 1;
+  }
+
+  function migrateInventory(store) {
+    const workoutInv = new Map();
+    for (const w of store.workouts || []) {
+      const fallback = inventoryKind(w.inventory);
+      const note = w.inventoryNote || "";
+      workoutInv.set(w.id, { inventory: fallback, inventoryNote: note });
+      for (const ex of w.exercises || []) {
+        if (!ex.inventory) ex.inventory = fallback;
+        else ex.inventory = inventoryKind(ex.inventory);
+        if (ex.inventoryNote == null) ex.inventoryNote = note;
+      }
+    }
+    if (store.session) {
+      const fallback = workoutInv.get(store.session.workoutId) || { inventory: "paired", inventoryNote: "" };
+      const template = (store.workouts || []).find((w) => w.id === store.session.workoutId);
+      for (const ex of store.session.exercises || []) {
+        const src = template?.exercises?.find((e) => e.id === ex.id);
+        if (!ex.inventory) ex.inventory = inventoryKind(src?.inventory || fallback.inventory);
+        else ex.inventory = inventoryKind(ex.inventory);
+        if (ex.inventoryNote == null) ex.inventoryNote = src?.inventoryNote || fallback.inventoryNote || "";
+      }
+    }
+    for (const h of store.history || []) {
+      const fallback = inventoryKind(h.inventory || workoutInv.get(h.workoutId)?.inventory);
+      for (const ex of h.exercises || []) {
+        if (!ex.inventory) ex.inventory = fallback;
+        else ex.inventory = inventoryKind(ex.inventory);
+        if (ex.inventoryNote == null) ex.inventoryNote = h.inventoryNote || workoutInv.get(h.workoutId)?.inventoryNote || "";
+      }
+    }
   }
 
   function todayISO(d = new Date()) {
@@ -137,20 +179,16 @@
   }
 
   function seriesFor(exerciseId, kind) {
-    const byDate = new Map();
-    const rows = data.history
+    return data.history
       .filter((h) => h.exercises.some((e) => e.exerciseId === exerciseId))
-      .sort((a, b) => a.date.localeCompare(b.date) || (a.finishedAt || 0) - (b.finishedAt || 0));
-    for (const h of rows) {
-      const ex = h.exercises.find((e) => e.exerciseId === exerciseId);
-      if (!ex) continue;
-      if (kind === "volume") {
-        byDate.set(h.date, (byDate.get(h.date) || 0) + (ex.volume || 0));
-      } else {
-        byDate.set(h.date, ex.workingWeight || 0);
-      }
-    }
-    return [...byDate.entries()].map(([date, value]) => ({ date, value }));
+      .sort((a, b) => a.date.localeCompare(b.date) || (a.finishedAt || 0) - (b.finishedAt || 0))
+      .map((h) => {
+        const ex = h.exercises.find((e) => e.exerciseId === exerciseId);
+        return {
+          date: h.date,
+          value: kind === "volume" ? (ex.volume || 0) : (ex.workingWeight || 0),
+        };
+      });
   }
 
   function historyOn(iso) {
@@ -183,6 +221,7 @@
   function render() {
     const y = window.scrollY;
     document.body.classList.toggle("reorder", ui.reorder);
+    document.body.classList.toggle("in-session", !!(data.session && ui.view === "workout" && data.session.workoutId === ui.workoutId));
     $app.innerHTML = ui.view === "home" ? renderHome() : renderWorkout();
     renderLayer();
     window.scrollTo(0, y);
@@ -205,7 +244,7 @@
           return `<button class="card workout-card" data-act="open-workout" data-id="${w.id}">
             <div>
               <strong>${esc(w.name)}</strong>
-              <div class="meta">${esc(inventoryLabel(w))} · ${w.exercises.length} упр.${last ? " · " + formatShort(last.date) : ""}</div>
+              <div class="meta">${w.exercises.length} упр.${last ? " · " + formatShort(last.date) : ""}</div>
             </div>
             <span class="badge">открыть</span>
           </button>`;
@@ -237,9 +276,6 @@
       <section class="section">
         <div class="section-h"><span>Тренировки</span></div>
         ${list}
-        <div class="home-actions">
-          <button class="primary" data-act="new-workout">Создать тренировку</button>
-        </div>
       </section>
       <section class="section">
         <div class="section-h"><span>График</span></div>
@@ -265,18 +301,18 @@
     const today = todayISO();
     const cells = [];
     for (let i = 0; i < startDow; i++) {
-      cells.push(`<div class="cal-day out">${prevDays - startDow + i + 1}</div>`);
+      cells.push(`<div class="cal-day out"><span>${prevDays - startDow + i + 1}</span></div>`);
     }
     for (let d = 1; d <= daysInMonth; d++) {
       const iso = `${y}-${String(m + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
       const has = historyOn(iso).length > 0;
-      cells.push(`<button class="cal-day ${iso === today ? "today" : ""}" data-act="${has ? "open-day" : ""}" data-date="${iso}">
-        ${d}${has ? '<span class="dot"></span>' : ""}
+      cells.push(`<button class="cal-day ${iso === today ? "today" : ""} ${has ? "has-workout" : ""}" data-act="${has ? "open-day" : ""}" data-date="${iso}">
+        <span>${d}</span>
       </button>`);
     }
     let next = 1;
     while (cells.length % 7) {
-      cells.push(`<div class="cal-day out">${next++}</div>`);
+      cells.push(`<div class="cal-day out"><span>${next++}</span></div>`);
     }
     return `
       <div class="cal-head">
@@ -319,7 +355,7 @@
       <button class="back" data-act="go-home">← На главную</button>
       <header class="top" style="margin-top:10px">
         <div>
-          <p class="kicker">${esc(inventoryLabel(w))}</p>
+          <p class="kicker">тренировка</p>
           <h1>${esc(w.name)}</h1>
         </div>
         <button class="icon-btn" data-act="edit-workout" aria-label="Изменить">✎</button>
@@ -342,7 +378,7 @@
         <button type="button" class="ex-head" data-act="ex-head" data-id="${ex.id}" aria-label="${esc(ex.name)}">
           <div>
             <h3>${esc(ex.name)}</h3>
-            <div class="meta">${inSession ? `${sets.filter((s) => s.done).length}/${sets.length} подходов` : `${sets.length} подх. · рабочий ${fmtNum(ex.workingWeight)} кг`}</div>
+            <div class="meta">${inSession ? `${sets.filter((s) => s.done).length}/${sets.length} подходов · ${esc(inventoryLabel(ex))}` : `${sets.length} подх. · ${esc(inventoryLabel(ex))} · ${fmtNum(ex.workingWeight)} кг`}</div>
           </div>
           ${inSession ? "" : `<span class="linkish" data-act="rename-exercise" data-id="${ex.id}">имя</span>`}
         </button>
@@ -408,6 +444,9 @@
         <div class="timer" data-stop>
           <p class="kicker">отдых</p>
           <div class="clock" id="restClock">${restLabel(restLeft())}</div>
+          <div class="rest-track" aria-hidden="true">
+            <div class="rest-bar" id="restBar" style="width:${(restProgress() * 100).toFixed(2)}%"></div>
+          </div>
           <button class="primary" data-act="skip-rest">Пропустить</button>
         </div>
       </div>`;
@@ -433,11 +472,6 @@
           <p class="kicker">${f.id ? "тренировка" : "новая тренировка"}</p>
           <h2>${f.id ? "Изменить" : "Создать"}</h2>
           <label class="field"><span>название</span><input id="fName" maxlength="40" value="${esc(f.name)}" placeholder="Руки"></label>
-          <div class="choice">
-            <button type="button" class="${f.inventory === "paired" ? "on" : ""}" data-act="inv" data-inv="paired"><strong>Парный</strong><small>две гантели сразу</small></button>
-            <button type="button" class="${f.inventory === "single" ? "on" : ""}" data-act="inv" data-inv="single"><strong>Одиночный</strong><small>гантель, штанга, блок</small></button>
-          </div>
-          <label class="field"><span>инвентарь</span><input id="fNote" maxlength="40" value="${esc(f.inventoryNote)}" placeholder="две гантели / штанга / блок"></label>
           <button class="primary" data-act="save-workout">Сохранить</button>
           ${f.id ? `<button class="danger" data-act="delete-workout" style="margin-top:8px">Удалить тренировку</button>` : ""}
         </div>
@@ -450,8 +484,13 @@
       $layer.innerHTML = `<div class="scrim" data-act="close-form">
         <div class="sheet" data-stop>
           <p class="kicker">упражнение</p>
-          <h2>${ui.formData.id ? "Название" : "Новое упражнение"}</h2>
+          <h2>${ui.formData.id ? "Изменить" : "Новое упражнение"}</h2>
           <label class="field"><span>название</span><input id="fEx" maxlength="50" value="${esc(ui.formData.name)}" placeholder="Жим гантелей"></label>
+          <div class="choice">
+            <button type="button" class="${ui.formData.inventory === "paired" ? "on" : ""}" data-act="inv" data-inv="paired"><strong>Парный</strong><small>две гантели сразу</small></button>
+            <button type="button" class="${ui.formData.inventory === "single" ? "on" : ""}" data-act="inv" data-inv="single"><strong>Одиночный</strong><small>гантель, штанга, блок</small></button>
+          </div>
+          <label class="field"><span>инвентарь</span><input id="fNote" maxlength="40" value="${esc(ui.formData.inventoryNote || "")}" placeholder="две гантели / штанга / блок"></label>
           <button class="primary" data-act="save-exercise">Сохранить</button>
         </div>
       </div>`;
@@ -468,10 +507,10 @@
           ${items.map((h) => `
             <div class="hist-row">
               <strong>${esc(h.workoutName)}</strong>
-              <div class="meta">общий вес ${fmtNum(h.totalVolume)} кг · ${esc(inventoryLabel(h))}</div>
+              <div class="meta">общий вес ${fmtNum(h.totalVolume)} кг${h.durationMin ? ` · ${h.durationMin} мин` : ""}</div>
               ${h.exercises.map((ex) => {
                 const best = ex.bestSet;
-                return `<div class="tiny" style="margin-top:6px">${esc(ex.name)} · ${ex.sets.length} подх. · лучший сет ${best ? `${fmtNum(best.weight)}×${fmtNum(best.reps)}` : "—"}</div>`;
+                return `<div class="tiny" style="margin-top:6px">${esc(ex.name)} · ${esc(inventoryLabel(ex))} · ${ex.sets.length} подх. · лучший сет ${best ? `${fmtNum(best.weight)}×${fmtNum(best.reps)}` : "—"}</div>`;
               }).join("")}
             </div>`).join("")}
           <button class="ghost" data-act="close-modal" style="margin-top:12px">Закрыть</button>
@@ -505,7 +544,7 @@
   function drawCharts() {
     const id = ui.chartExerciseId;
     drawChart(document.getElementById("chartVolume"), id ? seriesFor(id, "volume") : [], "#e5a13e");
-    drawChart(document.getElementById("chartWork"), id ? seriesFor(id, "work") : [], "#86bfb4");
+    drawChart(document.getElementById("chartWork"), id ? seriesFor(id, "work") : [], "#f4f1ea");
   }
 
   function drawChart(canvas, points, color) {
@@ -529,7 +568,7 @@
     ctx.lineTo(pad.l + w, pad.t + h);
     ctx.stroke();
     if (!points.length) {
-      ctx.fillStyle = "#89959c";
+      ctx.fillStyle = "#b7b3aa";
       ctx.font = "12px Golos Text, sans-serif";
       ctx.fillText("нет данных", pad.l + 8, pad.t + h / 2);
       return;
@@ -538,7 +577,7 @@
     const minV = 0;
     const xAt = (i) => pad.l + (points.length === 1 ? w / 2 : (i / (points.length - 1)) * w);
     const yAt = (v) => pad.t + h - ((v - minV) / (maxV - minV)) * h;
-    ctx.fillStyle = "#89959c";
+    ctx.fillStyle = "#b7b3aa";
     ctx.font = "10px IBM Plex Mono, monospace";
     ctx.fillText(String(maxV % 1 ? maxV.toFixed(1).replace(".", ",") : maxV), 4, pad.t + 8);
     ctx.fillText("0", 4, pad.t + h);
@@ -552,6 +591,12 @@
       else ctx.lineTo(x, y);
     });
     ctx.stroke();
+    const labelIdx = new Set([0, points.length - 1]);
+    if (points.length > 2) {
+      const slots = Math.min(4, points.length - 2);
+      for (let s = 1; s <= slots; s++) labelIdx.add(Math.round((s * (points.length - 1)) / (slots + 1)));
+    }
+    let lastLabelX = -999;
     points.forEach((p, i) => {
       const x = xAt(i);
       const y = yAt(p.value);
@@ -559,18 +604,24 @@
       ctx.beginPath();
       ctx.arc(x, y, 3.2, 0, Math.PI * 2);
       ctx.fill();
-      if (i === 0 || i === points.length - 1 || points.length <= 6) {
-        ctx.fillStyle = "#89959c";
-        ctx.fillText(formatShort(p.date), Math.max(pad.l, x - 12), cssH - 8);
+      if (!labelIdx.has(i)) return;
+      const label = formatShort(p.date);
+      const lx = Math.min(cssW - 28, Math.max(pad.l, x - 12));
+      if (i !== points.length - 1 && lx - lastLabelX < 36) return;
+      if (i === points.length - 1 && lx - lastLabelX < 36) {
+        ctx.clearRect(lastLabelX - 2, cssH - 20, 40, 16);
       }
+      ctx.fillStyle = "#b7b3aa";
+      ctx.fillText(label, lx, cssH - 8);
+      lastLabelX = lx;
     });
   }
 
   function openWorkoutForm(existing) {
     ui.form = "workout";
     ui.formData = existing
-      ? { id: existing.id, name: existing.name, inventory: existing.inventory, inventoryNote: existing.inventoryNote || "" }
-      : { id: null, name: "", inventory: "paired", inventoryNote: "" };
+      ? { id: existing.id, name: existing.name }
+      : { id: null, name: "" };
     render();
   }
 
@@ -585,6 +636,8 @@
         return {
           id: ex.id,
           name: ex.name,
+          inventory: inventoryKind(ex.inventory),
+          inventoryNote: ex.inventoryNote || "",
           workingWeight: ex.workingWeight ?? null,
           sets: planned.map((ps, i) => {
             const prev = prevSets[i];
@@ -623,11 +676,19 @@
     }
     set.done = true;
     persistSession();
+    unlockAudio();
     startRest(set.restSeconds || 0);
   }
 
-  function startRest(seconds) {
+  function stopRestLoop() {
     clearInterval(restTimer);
+    if (restFrame) cancelAnimationFrame(restFrame);
+    restTimer = null;
+    restFrame = null;
+  }
+
+  function startRest(seconds) {
+    stopRestLoop();
     if (!seconds) {
       ui.rest = null;
       render();
@@ -635,22 +696,37 @@
     }
     ui.rest = { endsAt: Date.now() + seconds * 1000, total: seconds };
     render();
-    restTimer = setInterval(() => tickRest(true), 250);
+    const loop = () => {
+      tickRest(true);
+      if (ui.rest) restFrame = requestAnimationFrame(loop);
+    };
+    restFrame = requestAnimationFrame(loop);
+  }
+
+  function restLeftMs() {
+    if (!ui.rest) return 0;
+    return Math.max(0, ui.rest.endsAt - Date.now());
   }
 
   function restLeft() {
-    if (!ui.rest) return 0;
-    return Math.max(0, Math.ceil((ui.rest.endsAt - Date.now()) / 1000));
+    return Math.ceil(restLeftMs() / 1000);
+  }
+
+  function restProgress() {
+    if (!ui.rest || !ui.rest.total) return 0;
+    return Math.max(0, Math.min(1, restLeftMs() / (ui.rest.total * 1000)));
   }
 
   function tickRest(fromTimer) {
     const left = restLeft();
-    const el = document.getElementById("restClock");
-    if (el) el.textContent = restLabel(left);
+    const clock = document.getElementById("restClock");
+    const bar = document.getElementById("restBar");
+    if (clock) clock.textContent = restLabel(left);
+    if (bar) bar.style.width = `${(restProgress() * 100).toFixed(2)}%`;
     if (left <= 0 && ui.rest) {
-      clearInterval(restTimer);
+      stopRestLoop();
       ui.rest = null;
-      beep();
+      gong();
       if (navigator.vibrate) navigator.vibrate([180, 80, 180]);
       render();
     } else if (!fromTimer) {
@@ -658,16 +734,48 @@
     }
   }
 
-  function beep() {
+  function unlockAudio() {
     try {
-      const ctx = new (window.AudioContext || window.webkitAudioContext)();
-      const o = ctx.createOscillator();
-      const g = ctx.createGain();
-      o.frequency.value = 880;
-      g.gain.value = 0.04;
-      o.connect(g); g.connect(ctx.destination);
-      o.start();
-      setTimeout(() => { o.stop(); ctx.close(); }, 180);
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      if (!audioCtx) audioCtx = new Ctx();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+    } catch {}
+  }
+
+  function gong() {
+    try {
+      unlockAudio();
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime;
+      const master = audioCtx.createGain();
+      master.gain.setValueAtTime(0.0001, now);
+      master.gain.exponentialRampToValueAtTime(0.42, now + 0.018);
+      master.gain.exponentialRampToValueAtTime(0.0001, now + 2.6);
+      master.connect(audioCtx.destination);
+
+      const partials = [
+        [92, 1, 2.6],
+        [138, 0.62, 2.3],
+        [184, 0.4, 2.0],
+        [246, 0.28, 1.7],
+        [311, 0.18, 1.4],
+        [415, 0.12, 1.1],
+        [554, 0.08, 0.9],
+      ];
+      for (const [freq, amp, dur] of partials) {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, now);
+        osc.frequency.exponentialRampToValueAtTime(freq * 0.985, now + dur);
+        gain.gain.setValueAtTime(amp, now);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+        osc.connect(gain);
+        gain.connect(master);
+        osc.start(now);
+        osc.stop(now + dur + 0.05);
+      }
     } catch {}
   }
 
@@ -733,9 +841,8 @@
       render();
       return;
     }
-    const inventory = w.inventory;
-    const mul = multiplier(inventory);
     const exercises = session.exercises.map((ex) => {
+      const mul = multiplier(ex.inventory);
       const sets = ex.sets.filter((s) => s.done).map((s) => ({
         weight: s.weight,
         reps: s.reps,
@@ -748,6 +855,8 @@
       return {
         exerciseId: ex.id,
         name: ex.name,
+        inventory: inventoryKind(ex.inventory),
+        inventoryNote: ex.inventoryNote || "",
         volume,
         workingWeight,
         sets,
@@ -760,8 +869,6 @@
       id: uid(),
       workoutId: w.id,
       workoutName: w.name,
-      inventory: w.inventory,
-      inventoryNote: w.inventoryNote || "",
       date: todayISO(),
       startedAt: session.startedAt,
       finishedAt: Date.now(),
@@ -775,12 +882,15 @@
       return {
         id: ex.id,
         name: ex.name,
+        inventory: inventoryKind(ex.inventory),
+        inventoryNote: ex.inventoryNote || "",
         workingWeight: best ? best.weight : ex.workingWeight,
         sets: ex.sets.map((s) => ({ id: s.id, restSeconds: s.restSeconds || 90 })),
       };
     });
 
     data.session = null;
+    stopRestLoop();
     ui.rest = null;
     ui.reorder = false;
     save();
@@ -875,7 +985,7 @@
     if (act === "edit-workout") return openWorkoutForm(currentWorkout());
     if (act === "inv") {
       ui.formData.inventory = actEl.dataset.inv;
-      const name = document.getElementById("fName");
+      const name = document.getElementById("fEx") || document.getElementById("fName");
       const note = document.getElementById("fNote");
       if (name) ui.formData.name = name.value;
       if (note) ui.formData.inventoryNote = note.value;
@@ -884,15 +994,12 @@
     }
     if (act === "save-workout") {
       const name = (document.getElementById("fName")?.value || "").trim();
-      const note = (document.getElementById("fNote")?.value || "").trim();
       if (!name) return;
       if (ui.formData.id) {
         const w = workoutById(ui.formData.id);
         w.name = name;
-        w.inventory = ui.formData.inventory;
-        w.inventoryNote = note;
       } else {
-        const w = { id: uid(), name, inventory: ui.formData.inventory, inventoryNote: note, exercises: [] };
+        const w = { id: uid(), name, exercises: [] };
         data.workouts.push(w);
         ui.workoutId = w.id;
         ui.view = "workout";
@@ -923,7 +1030,7 @@
     }
     if (act === "add-exercise") {
       ui.form = "exercise";
-      ui.formData = { id: null, name: "" };
+      ui.formData = { id: null, name: "", inventory: "paired", inventoryNote: "" };
       render();
       return;
     }
@@ -932,30 +1039,47 @@
       const w = currentWorkout();
       const ex = w.exercises.find((x) => x.id === actEl.dataset.id);
       ui.form = "exercise";
-      ui.formData = { id: ex.id, name: ex.name };
+      ui.formData = {
+        id: ex.id,
+        name: ex.name,
+        inventory: inventoryKind(ex.inventory),
+        inventoryNote: ex.inventoryNote || "",
+      };
       render();
       return;
     }
     if (act === "save-exercise") {
       const name = (document.getElementById("fEx")?.value || "").trim();
+      const note = (document.getElementById("fNote")?.value || "").trim();
+      const inventory = inventoryKind(ui.formData.inventory);
       if (!name) return;
       const inSession = !!(data.session && data.session.workoutId === ui.workoutId);
       if (ui.formData.id) {
         if (inSession) {
           const ex = sessionExercise(ui.formData.id);
-          if (ex) ex.name = name;
+          if (ex) {
+            ex.name = name;
+            ex.inventory = inventory;
+            ex.inventoryNote = note;
+          }
           persistSession();
         } else {
           const ex = currentWorkout().exercises.find((x) => x.id === ui.formData.id);
-          if (ex) ex.name = name;
+          if (ex) {
+            ex.name = name;
+            ex.inventory = inventory;
+            ex.inventoryNote = note;
+          }
           save();
         }
       } else {
-        const ex = { id: uid(), name, workingWeight: null, sets: [{ id: uid(), restSeconds: 90 }] };
+        const ex = { id: uid(), name, inventory, inventoryNote: note, workingWeight: null, sets: [{ id: uid(), restSeconds: 90 }] };
         if (inSession) {
           data.session.exercises.push({
             id: ex.id,
             name: ex.name,
+            inventory: ex.inventory,
+            inventoryNote: ex.inventoryNote,
             workingWeight: null,
             sets: [{
               id: uid(), prevWeight: null, prevReps: null, weight: null, reps: null, restSeconds: 90, done: false,
@@ -1000,7 +1124,7 @@
     }
     if (act === "complete-set") return completeSet(actEl.dataset.ex, actEl.dataset.set);
     if (act === "skip-rest") {
-      clearInterval(restTimer);
+      stopRestLoop();
       ui.rest = null;
       render();
       return;
@@ -1037,6 +1161,7 @@
       if (c.action === "finish-session") return finishSession();
       if (c.action === "cancel-session") {
         data.session = null;
+        stopRestLoop();
         ui.rest = null;
         ui.reorder = false;
         save();
@@ -1211,7 +1336,27 @@
     ui.workoutId = data.session.workoutId;
   }
 
+  async function importOldJournal() {
+    if (data.imported && data.imported.oldJournal) return;
+    try {
+      const res = await fetch("./assets/journal-old.json", { cache: "no-store" });
+      if (!res.ok) return;
+      const pack = await res.json();
+      if (!pack || !pack.workout || !Array.isArray(pack.history)) return;
+      if (!workoutById(pack.workout.id)) data.workouts.unshift(pack.workout);
+      const known = new Set(data.history.map((h) => h.id));
+      for (const row of pack.history) {
+        if (!known.has(row.id)) data.history.push(row);
+      }
+      migrateInventory(data);
+      data.imported = { ...(data.imported || {}), oldJournal: true };
+      save();
+      if (ui.view === "home") render();
+    } catch {}
+  }
+
   render();
+  importOldJournal();
 
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", () => {

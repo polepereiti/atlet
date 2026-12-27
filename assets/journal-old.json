@@ -1,0 +1,3412 @@
+{
+  "id": "journal-old",
+  "source": "Журнал старый.xlsx",
+  "workout": {
+    "id": "journal-old-workout",
+    "name": "Плечи",
+    "inventory": "paired",
+    "inventoryNote": "гантели",
+    "exercises": [
+      {
+        "id": "journal-ex-mid-delt",
+        "name": "Разведение на среднюю дельту",
+        "workingWeight": 14.25,
+        "sets": [
+          {
+            "id": "journal-ex-mid-delt-s1",
+            "restSeconds": 90
+          },
+          {
+            "id": "journal-ex-mid-delt-s2",
+            "restSeconds": 90
+          },
+          {
+            "id": "journal-ex-mid-delt-s3",
+            "restSeconds": 90
+          }
+        ],
+        "inventory": "paired",
+        "inventoryNote": "гантели"
+      },
+      {
+        "id": "journal-ex-rear-delt",
+        "name": "Разведение на заднюю дельту",
+        "workingWeight": 16.75,
+        "sets": [
+          {
+            "id": "journal-ex-rear-delt-s1",
+            "restSeconds": 90
+          },
+          {
+            "id": "journal-ex-rear-delt-s2",
+            "restSeconds": 90
+          },
+          {
+            "id": "journal-ex-rear-delt-s3",
+            "restSeconds": 90
+          }
+        ],
+        "inventory": "paired",
+        "inventoryNote": "гантели"
+      },
+      {
+        "id": "journal-ex-front-press",
+        "name": "Жим на переднюю дельту",
+        "workingWeight": 16.75,
+        "sets": [
+          {
+            "id": "journal-ex-front-press-s1",
+            "restSeconds": 90
+          },
+          {
+            "id": "journal-ex-front-press-s2",
+            "restSeconds": 90
+          },
+          {
+            "id": "journal-ex-front-press-s3",
+            "restSeconds": 90
+          }
+        ],
+        "inventory": "paired",
+        "inventoryNote": "гантели"
+      },
+      {
+        "id": "journal-ex-french",
+        "name": "Французский жим",
+        "workingWeight": 15.0,
+        "sets": [
+          {
+            "id": "journal-ex-french-s1",
+            "restSeconds": 90
+          },
+          {
+            "id": "journal-ex-french-s2",
+            "restSeconds": 90
+          },
+          {
+            "id": "journal-ex-french-s3",
+            "restSeconds": 90
+          }
+        ],
+        "inventory": "paired",
+        "inventoryNote": "гантели"
+      },
+      {
+        "id": "journal-ex-hammer",
+        "name": "Молоток на бицепс",
+        "workingWeight": 16.75,
+        "sets": [
+          {
+            "id": "journal-ex-hammer-s1",
+            "restSeconds": 90
+          },
+          {
+            "id": "journal-ex-hammer-s2",
+            "restSeconds": 90
+          },
+          {
+            "id": "journal-ex-hammer-s3",
+            "restSeconds": 90
+          }
+        ],
+        "inventory": "paired",
+        "inventoryNote": "гантели"
+      }
+    ]
+  },
+  "history": [
+    {
+      "id": "journal-old-2026-07-06-1",
+      "workoutId": "journal-old-workout",
+      "workoutName": "Плечи",
+      "inventory": "paired",
+      "inventoryNote": "гантели",
+      "date": "2026-07-06",
+      "durationMin": 51,
+      "startedAt": null,
+      "finishedAt": 1,
+      "totalVolume": 4335.5,
+      "exercises": [
+        {
+          "exerciseId": "journal-ex-mid-delt",
+          "name": "Разведение на среднюю дельту",
+          "volume": 792.0,
+          "workingWeight": 11.0,
+          "sets": [
+            {
+              "weight": 11.0,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 264.0
+            },
+            {
+              "weight": 11.0,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 264.0
+            },
+            {
+              "weight": 11.0,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 264.0
+            }
+          ],
+          "bestSet": {
+            "weight": 11.0,
+            "reps": 12
+          },
+          "inventory": "paired",
+          "inventoryNote": "гантели"
+        },
+        {
+          "exerciseId": "journal-ex-rear-delt",
+          "name": "Разведение на заднюю дельту",
+          "volume": 978.0,
+          "workingWeight": 14.25,
+          "sets": [
+            {
+              "weight": 13.0,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 312.0
+            },
+            {
+              "weight": 13.5,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 324.0
+            },
+            {
+              "weight": 14.25,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 342.0
+            }
+          ],
+          "bestSet": {
+            "weight": 14.25,
+            "reps": 12
+          },
+          "inventory": "paired",
+          "inventoryNote": "гантели"
+        },
+        {
+          "exerciseId": "journal-ex-front-press",
+          "name": "Жим на переднюю дельту",
+          "volume": 937.5,
+          "workingWeight": 14.25,
+          "sets": [
+            {
+              "weight": 13.0,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 312.0
+            },
+            {
+              "weight": 13.0,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 312.0
+            },
+            {
+              "weight": 14.25,
+              "reps": 11,
+              "restSeconds": 90,
+              "volume": 313.5
+            }
+          ],
+          "bestSet": {
+            "weight": 14.25,
+            "reps": 11
+          },
+          "inventory": "paired",
+          "inventoryNote": "гантели"
+        },
+        {
+          "exerciseId": "journal-ex-french",
+          "name": "Французский жим",
+          "volume": 638.0,
+          "workingWeight": 11.0,
+          "sets": [
+            {
+              "weight": 11.0,
+              "reps": 11,
+              "restSeconds": 90,
+              "volume": 242.0
+            },
+            {
+              "weight": 11.0,
+              "reps": 10,
+              "restSeconds": 90,
+              "volume": 220.0
+            },
+            {
+              "weight": 11.0,
+              "reps": 8,
+              "restSeconds": 90,
+              "volume": 176.0
+            }
+          ],
+          "bestSet": {
+            "weight": 11.0,
+            "reps": 11
+          },
+          "inventory": "paired",
+          "inventoryNote": "гантели"
+        },
+        {
+          "exerciseId": "journal-ex-hammer",
+          "name": "Молоток на бицепс",
+          "volume": 990.0,
+          "workingWeight": 13.75,
+          "sets": [
+            {
+              "weight": 13.75,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 330.0
+            },
+            {
+              "weight": 13.75,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 330.0
+            },
+            {
+              "weight": 13.75,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 330.0
+            }
+          ],
+          "bestSet": {
+            "weight": 13.75,
+            "reps": 12
+          },
+          "inventory": "paired",
+          "inventoryNote": "гантели"
+        }
+      ],
+      "source": "journal-old"
+    },
+    {
+      "id": "journal-old-2026-07-12-2",
+      "workoutId": "journal-old-workout",
+      "workoutName": "Плечи",
+      "inventory": "paired",
+      "inventoryNote": "гантели",
+      "date": "2026-07-12",
+      "durationMin": 54,
+      "startedAt": null,
+      "finishedAt": 2,
+      "totalVolume": 4686.0,
+      "exercises": [
+        {
+          "exerciseId": "journal-ex-mid-delt",
+          "name": "Разведение на среднюю дельту",
+          "volume": 816.0,
+          "workingWeight": 11.75,
+          "sets": [
+            {
+              "weight": 11.0,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 264.0
+            },
+            {
+              "weight": 11.25,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 270.0
+            },
+            {
+              "weight": 11.75,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 282.0
+            }
+          ],
+          "bestSet": {
+            "weight": 11.75,
+            "reps": 12
+          },
+          "inventory": "paired",
+          "inventoryNote": "гантели"
+        },
+        {
+          "exerciseId": "journal-ex-rear-delt",
+          "name": "Разведение на заднюю дельту",
+          "volume": 1068.0,
+          "workingWeight": 15.0,
+          "sets": [
+            {
+              "weight": 14.75,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 354.0
+            },
+            {
+              "weight": 14.75,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 354.0
+            },
+            {
+              "weight": 15.0,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 360.0
+            }
+          ],
+          "bestSet": {
+            "weight": 15.0,
+            "reps": 12
+          },
+          "inventory": "paired",
+          "inventoryNote": "гантели"
+        },
+        {
+          "exerciseId": "journal-ex-front-press",
+          "name": "Жим на переднюю дельту",
+          "volume": 1020.0,
+          "workingWeight": 15.0,
+          "sets": [
+            {
+              "weight": 15.0,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 360.0
+            },
+            {
+              "weight": 15.0,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 360.0
+            },
+            {
+              "weight": 15.0,
+              "reps": 10,
+              "restSeconds": 90,
+              "volume": 300.0
+            }
+          ],
+          "bestSet": {
+            "weight": 15.0,
+            "reps": 12
+          },
+          "inventory": "paired",
+          "inventoryNote": "гантели"
+        },
+        {
+          "exerciseId": "journal-ex-french",
+          "name": "Французский жим",
+          "volume": 792.0,
+          "workingWeight": 11.0,
+          "sets": [
+            {
+              "weight": 11.0,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 264.0
+            },
+            {
+              "weight": 11.0,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 264.0
+            },
+            {
+              "weight": 11.0,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 264.0
+            }
+          ],
+          "bestSet": {
+            "weight": 11.0,
+            "reps": 12
+          },
+          "inventory": "paired",
+          "inventoryNote": "гантели"
+        },
+        {
+          "exerciseId": "journal-ex-hammer",
+          "name": "Молоток на бицепс",
+          "volume": 990.0,
+          "workingWeight": 13.75,
+          "sets": [
+            {
+              "weight": 13.75,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 330.0
+            },
+            {
+              "weight": 13.75,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 330.0
+            },
+            {
+              "weight": 13.75,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 330.0
+            }
+          ],
+          "bestSet": {
+            "weight": 13.75,
+            "reps": 12
+          },
+          "inventory": "paired",
+          "inventoryNote": "гантели"
+        }
+      ],
+      "source": "journal-old"
+    },
+    {
+      "id": "journal-old-2026-07-15-3",
+      "workoutId": "journal-old-workout",
+      "workoutName": "Плечи",
+      "inventory": "paired",
+      "inventoryNote": "гантели",
+      "date": "2026-07-15",
+      "durationMin": 34,
+      "startedAt": null,
+      "finishedAt": 3,
+      "totalVolume": 3894.0,
+      "exercises": [
+        {
+          "exerciseId": "journal-ex-mid-delt",
+          "name": "Разведение на среднюю дельту",
+          "volume": 816.0,
+          "workingWeight": 11.75,
+          "sets": [
+            {
+              "weight": 11.0,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 264.0
+            },
+            {
+              "weight": 11.25,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 270.0
+            },
+            {
+              "weight": 11.75,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 282.0
+            }
+          ],
+          "bestSet": {
+            "weight": 11.75,
+            "reps": 12
+          },
+          "inventory": "paired",
+          "inventoryNote": "гантели"
+        },
+        {
+          "exerciseId": "journal-ex-rear-delt",
+          "name": "Разведение на заднюю дельту",
+          "volume": 1068.0,
+          "workingWeight": 15.0,
+          "sets": [
+            {
+              "weight": 14.75,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 354.0
+            },
+            {
+              "weight": 14.75,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 354.0
+            },
+            {
+              "weight": 15.0,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 360.0
+            }
+          ],
+          "bestSet": {
+            "weight": 15.0,
+            "reps": 12
+          },
+          "inventory": "paired",
+          "inventoryNote": "гантели"
+        },
+        {
+          "exerciseId": "journal-ex-front-press",
+          "name": "Жим на переднюю дельту",
+          "volume": 1020.0,
+          "workingWeight": 15.0,
+          "sets": [
+            {
+              "weight": 15.0,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 360.0
+            },
+            {
+              "weight": 15.0,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 360.0
+            },
+            {
+              "weight": 15.0,
+              "reps": 10,
+              "restSeconds": 90,
+              "volume": 300.0
+            }
+          ],
+          "bestSet": {
+            "weight": 15.0,
+            "reps": 12
+          },
+          "inventory": "paired",
+          "inventoryNote": "гантели"
+        },
+        {
+          "exerciseId": "journal-ex-hammer",
+          "name": "Молоток на бицепс",
+          "volume": 990.0,
+          "workingWeight": 13.75,
+          "sets": [
+            {
+              "weight": 13.75,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 330.0
+            },
+            {
+              "weight": 13.75,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 330.0
+            },
+            {
+              "weight": 13.75,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 330.0
+            }
+          ],
+          "bestSet": {
+            "weight": 13.75,
+            "reps": 12
+          },
+          "inventory": "paired",
+          "inventoryNote": "гантели"
+        }
+      ],
+      "source": "journal-old"
+    },
+    {
+      "id": "journal-old-2026-07-22-4",
+      "workoutId": "journal-old-workout",
+      "workoutName": "Плечи",
+      "inventory": "paired",
+      "inventoryNote": "гантели",
+      "date": "2026-07-22",
+      "durationMin": 50,
+      "startedAt": null,
+      "finishedAt": 4,
+      "totalVolume": 4744.0,
+      "exercises": [
+        {
+          "exerciseId": "journal-ex-mid-delt",
+          "name": "Разведение на среднюю дельту",
+          "volume": 810.0,
+          "workingWeight": 11.75,
+          "sets": [
+            {
+              "weight": 11.0,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 264.0
+            },
+            {
+              "weight": 11.0,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 264.0
+            },
+            {
+              "weight": 11.75,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 282.0
+            }
+          ],
+          "bestSet": {
+            "weight": 11.75,
+            "reps": 12
+          },
+          "inventory": "paired",
+          "inventoryNote": "гантели"
+        },
+        {
+          "exerciseId": "journal-ex-rear-delt",
+          "name": "Разведение на заднюю дельту",
+          "volume": 1068.0,
+          "workingWeight": 15.0,
+          "sets": [
+            {
+              "weight": 14.75,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 354.0
+            },
+            {
+              "weight": 14.75,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 354.0
+            },
+            {
+              "weight": 15.0,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 360.0
+            }
+          ],
+          "bestSet": {
+            "weight": 15.0,
+            "reps": 12
+          },
+          "inventory": "paired",
+          "inventoryNote": "гантели"
+        },
+        {
+          "exerciseId": "journal-ex-front-press",
+          "name": "Жим на переднюю дельту",
+          "volume": 1062.0,
+          "workingWeight": 14.75,
+          "sets": [
+            {
+              "weight": 14.75,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 354.0
+            },
+            {
+              "weight": 14.75,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 354.0
+            },
+            {
+              "weight": 14.75,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 354.0
+            }
+          ],
+          "bestSet": {
+            "weight": 14.75,
+            "reps": 12
+          },
+          "inventory": "paired",
+          "inventoryNote": "гантели"
+        },
+        {
+          "exerciseId": "journal-ex-french",
+          "name": "Французский жим",
+          "volume": 814.0,
+          "workingWeight": 11.0,
+          "sets": [
+            {
+              "weight": 11.0,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 264.0
+            },
+            {
+              "weight": 11.0,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 264.0
+            },
+            {
+              "weight": 11.0,
+              "reps": 13,
+              "restSeconds": 90,
+              "volume": 286.0
+            }
+          ],
+          "bestSet": {
+            "weight": 11.0,
+            "reps": 13
+          },
+          "inventory": "paired",
+          "inventoryNote": "гантели"
+        },
+        {
+          "exerciseId": "journal-ex-hammer",
+          "name": "Молоток на бицепс",
+          "volume": 990.0,
+          "workingWeight": 13.75,
+          "sets": [
+            {
+              "weight": 13.75,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 330.0
+            },
+            {
+              "weight": 13.75,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 330.0
+            },
+            {
+              "weight": 13.75,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 330.0
+            }
+          ],
+          "bestSet": {
+            "weight": 13.75,
+            "reps": 12
+          },
+          "inventory": "paired",
+          "inventoryNote": "гантели"
+        }
+      ],
+      "source": "journal-old"
+    },
+    {
+      "id": "journal-old-2026-07-26-5",
+      "workoutId": "journal-old-workout",
+      "workoutName": "Плечи",
+      "inventory": "paired",
+      "inventoryNote": "гантели",
+      "date": "2026-07-26",
+      "durationMin": 51,
+      "startedAt": null,
+      "finishedAt": 5,
+      "totalVolume": 4818.0,
+      "exercises": [
+        {
+          "exerciseId": "journal-ex-mid-delt",
+          "name": "Разведение на среднюю дельту",
+          "volume": 870.0,
+          "workingWeight": 12.25,
+          "sets": [
+            {
+              "weight": 11.75,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 282.0
+            },
+            {
+              "weight": 12.25,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 294.0
+            },
+            {
+              "weight": 12.25,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 294.0
+            }
+          ],
+          "bestSet": {
+            "weight": 12.25,
+            "reps": 12
+          },
+          "inventory": "paired",
+          "inventoryNote": "гантели"
+        },
+        {
+          "exerciseId": "journal-ex-rear-delt",
+          "name": "Разведение на заднюю дельту",
+          "volume": 1080.0,
+          "workingWeight": 15.0,
+          "sets": [
+            {
+              "weight": 15.0,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 360.0
+            },
+            {
+              "weight": 15.0,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 360.0
+            },
+            {
+              "weight": 15.0,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 360.0
+            }
+          ],
+          "bestSet": {
+            "weight": 15.0,
+            "reps": 12
+          },
+          "inventory": "paired",
+          "inventoryNote": "гантели"
+        },
+        {
+          "exerciseId": "journal-ex-front-press",
+          "name": "Жим на переднюю дельту",
+          "volume": 1050.0,
+          "workingWeight": 15.0,
+          "sets": [
+            {
+              "weight": 15.0,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 360.0
+            },
+            {
+              "weight": 15.0,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 360.0
+            },
+            {
+              "weight": 15.0,
+              "reps": 11,
+              "restSeconds": 90,
+              "volume": 330.0
+            }
+          ],
+          "bestSet": {
+            "weight": 15.0,
+            "reps": 12
+          },
+          "inventory": "paired",
+          "inventoryNote": "гантели"
+        },
+        {
+          "exerciseId": "journal-ex-french",
+          "name": "Французский жим",
+          "volume": 792.0,
+          "workingWeight": 11.0,
+          "sets": [
+            {
+              "weight": 11.0,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 264.0
+            },
+            {
+              "weight": 11.0,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 264.0
+            },
+            {
+              "weight": 11.0,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 264.0
+            }
+          ],
+          "bestSet": {
+            "weight": 11.0,
+            "reps": 12
+          },
+          "inventory": "paired",
+          "inventoryNote": "гантели"
+        },
+        {
+          "exerciseId": "journal-ex-hammer",
+          "name": "Молоток на бицепс",
+          "volume": 1026.0,
+          "workingWeight": 14.25,
+          "sets": [
+            {
+              "weight": 14.25,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 342.0
+            },
+            {
+              "weight": 14.25,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 342.0
+            },
+            {
+              "weight": 14.25,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 342.0
+            }
+          ],
+          "bestSet": {
+            "weight": 14.25,
+            "reps": 12
+          },
+          "inventory": "paired",
+          "inventoryNote": "гантели"
+        }
+      ],
+      "source": "journal-old"
+    },
+    {
+      "id": "journal-old-2026-07-29-6",
+      "workoutId": "journal-old-workout",
+      "workoutName": "Плечи",
+      "inventory": "paired",
+      "inventoryNote": "гантели",
+      "date": "2026-07-29",
+      "durationMin": 63,
+      "startedAt": null,
+      "finishedAt": 6,
+      "totalVolume": 4812.0,
+      "exercises": [
+        {
+          "exerciseId": "journal-ex-mid-delt",
+          "name": "Разведение на среднюю дельту",
+          "volume": 900.0,
+          "workingWeight": 12.5,
+          "sets": [
+            {
+              "weight": 12.5,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 300.0
+            },
+            {
+              "weight": 12.5,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 300.0
+            },
+            {
+              "weight": 12.5,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 300.0
+            }
+          ],
+          "bestSet": {
+            "weight": 12.5,
+            "reps": 12
+          },
+          "inventory": "paired",
+          "inventoryNote": "гантели"
+        },
+        {
+          "exerciseId": "journal-ex-rear-delt",
+          "name": "Разведение на заднюю дельту",
+          "volume": 1080.0,
+          "workingWeight": 15.0,
+          "sets": [
+            {
+              "weight": 15.0,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 360.0
+            },
+            {
+              "weight": 15.0,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 360.0
+            },
+            {
+              "weight": 15.0,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 360.0
+            }
+          ],
+          "bestSet": {
+            "weight": 15.0,
+            "reps": 12
+          },
+          "inventory": "paired",
+          "inventoryNote": "гантели"
+        },
+        {
+          "exerciseId": "journal-ex-front-press",
+          "name": "Жим на переднюю дельту",
+          "volume": 960.0,
+          "workingWeight": 15.0,
+          "sets": [
+            {
+              "weight": 15.0,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 360.0
+            },
+            {
+              "weight": 15.0,
+              "reps": 9,
+              "restSeconds": 90,
+              "volume": 270.0
+            },
+            {
+              "weight": 15.0,
+              "reps": 11,
+              "restSeconds": 90,
+              "volume": 330.0
+            }
+          ],
+          "bestSet": {
+            "weight": 15.0,
+            "reps": 12
+          },
+          "inventory": "paired",
+          "inventoryNote": "гантели"
+        },
+        {
+          "exerciseId": "journal-ex-french",
+          "name": "Французский жим",
+          "volume": 792.0,
+          "workingWeight": 11.0,
+          "sets": [
+            {
+              "weight": 11.0,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 264.0
+            },
+            {
+              "weight": 11.0,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 264.0
+            },
+            {
+              "weight": 11.0,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 264.0
+            }
+          ],
+          "bestSet": {
+            "weight": 11.0,
+            "reps": 12
+          },
+          "inventory": "paired",
+          "inventoryNote": "гантели"
+        },
+        {
+          "exerciseId": "journal-ex-hammer",
+          "name": "Молоток на бицепс",
+          "volume": 1080.0,
+          "workingWeight": 15.0,
+          "sets": [
+            {
+              "weight": 15.0,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 360.0
+            },
+            {
+              "weight": 15.0,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 360.0
+            },
+            {
+              "weight": 15.0,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 360.0
+            }
+          ],
+          "bestSet": {
+            "weight": 15.0,
+            "reps": 12
+          },
+          "inventory": "paired",
+          "inventoryNote": "гантели"
+        }
+      ],
+      "source": "journal-old"
+    },
+    {
+      "id": "journal-old-2026-08-02-7",
+      "workoutId": "journal-old-workout",
+      "workoutName": "Плечи",
+      "inventory": "paired",
+      "inventoryNote": "гантели",
+      "date": "2026-08-02",
+      "durationMin": 58,
+      "startedAt": null,
+      "finishedAt": 7,
+      "totalVolume": 4786.0,
+      "exercises": [
+        {
+          "exerciseId": "journal-ex-mid-delt",
+          "name": "Разведение на среднюю дельту",
+          "volume": 888.0,
+          "workingWeight": 12.0,
+          "sets": [
+            {
+              "weight": 12.0,
+              "reps": 13,
+              "restSeconds": 90,
+              "volume": 312.0
+            },
+            {
+              "weight": 12.0,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 288.0
+            },
+            {
+              "weight": 12.0,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 288.0
+            }
+          ],
+          "bestSet": {
+            "weight": 12.0,
+            "reps": 13
+          },
+          "inventory": "paired",
+          "inventoryNote": "гантели"
+        },
+        {
+          "exerciseId": "journal-ex-rear-delt",
+          "name": "Разведение на заднюю дельту",
+          "volume": 864.0,
+          "workingWeight": 12.0,
+          "sets": [
+            {
+              "weight": 12.0,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 288.0
+            },
+            {
+              "weight": 12.0,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 288.0
+            },
+            {
+              "weight": 12.0,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 288.0
+            }
+          ],
+          "bestSet": {
+            "weight": 12.0,
+            "reps": 12
+          },
+          "inventory": "paired",
+          "inventoryNote": "гантели"
+        },
+        {
+          "exerciseId": "journal-ex-front-press",
+          "name": "Жим на переднюю дельту",
+          "volume": 1072.0,
+          "workingWeight": 16.0,
+          "sets": [
+            {
+              "weight": 14.0,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 336.0
+            },
+            {
+              "weight": 16.0,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 384.0
+            },
+            {
+              "weight": 16.0,
+              "reps": 11,
+              "restSeconds": 90,
+              "volume": 352.0
+            }
+          ],
+          "bestSet": {
+            "weight": 16.0,
+            "reps": 12
+          },
+          "inventory": "paired",
+          "inventoryNote": "гантели"
+        },
+        {
+          "exerciseId": "journal-ex-french",
+          "name": "Французский жим",
+          "volume": 810.0,
+          "workingWeight": 11.25,
+          "sets": [
+            {
+              "weight": 11.25,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 270.0
+            },
+            {
+              "weight": 11.25,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 270.0
+            },
+            {
+              "weight": 11.25,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 270.0
+            }
+          ],
+          "bestSet": {
+            "weight": 11.25,
+            "reps": 12
+          },
+          "inventory": "paired",
+          "inventoryNote": "гантели"
+        },
+        {
+          "exerciseId": "journal-ex-hammer",
+          "name": "Молоток на бицепс",
+          "volume": 1152.0,
+          "workingWeight": 16.0,
+          "sets": [
+            {
+              "weight": 16.0,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 384.0
+            },
+            {
+              "weight": 16.0,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 384.0
+            },
+            {
+              "weight": 16.0,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 384.0
+            }
+          ],
+          "bestSet": {
+            "weight": 16.0,
+            "reps": 12
+          },
+          "inventory": "paired",
+          "inventoryNote": "гантели"
+        }
+      ],
+      "source": "journal-old"
+    },
+    {
+      "id": "journal-old-2026-08-09-8",
+      "workoutId": "journal-old-workout",
+      "workoutName": "Плечи",
+      "inventory": "paired",
+      "inventoryNote": "гантели",
+      "date": "2026-08-09",
+      "durationMin": 63,
+      "startedAt": null,
+      "finishedAt": 8,
+      "totalVolume": 4973.5,
+      "exercises": [
+        {
+          "exerciseId": "journal-ex-mid-delt",
+          "name": "Разведение на среднюю дельту",
+          "volume": 900.0,
+          "workingWeight": 12.5,
+          "sets": [
+            {
+              "weight": 12.5,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 300.0
+            },
+            {
+              "weight": 12.5,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 300.0
+            },
+            {
+              "weight": 12.5,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 300.0
+            }
+          ],
+          "bestSet": {
+            "weight": 12.5,
+            "reps": 12
+          },
+          "inventory": "paired",
+          "inventoryNote": "гантели"
+        },
+        {
+          "exerciseId": "journal-ex-rear-delt",
+          "name": "Разведение на заднюю дельту",
+          "volume": 1080.0,
+          "workingWeight": 15.0,
+          "sets": [
+            {
+              "weight": 15.0,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 360.0
+            },
+            {
+              "weight": 15.0,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 360.0
+            },
+            {
+              "weight": 15.0,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 360.0
+            }
+          ],
+          "bestSet": {
+            "weight": 15.0,
+            "reps": 12
+          },
+          "inventory": "paired",
+          "inventoryNote": "гантели"
+        },
+        {
+          "exerciseId": "journal-ex-front-press",
+          "name": "Жим на переднюю дельту",
+          "volume": 1080.0,
+          "workingWeight": 15.0,
+          "sets": [
+            {
+              "weight": 15.0,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 360.0
+            },
+            {
+              "weight": 15.0,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 360.0
+            },
+            {
+              "weight": 15.0,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 360.0
+            }
+          ],
+          "bestSet": {
+            "weight": 15.0,
+            "reps": 12
+          },
+          "inventory": "paired",
+          "inventoryNote": "гантели"
+        },
+        {
+          "exerciseId": "journal-ex-french",
+          "name": "Французский жим",
+          "volume": 833.5,
+          "workingWeight": 11.75,
+          "sets": [
+            {
+              "weight": 11.0,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 264.0
+            },
+            {
+              "weight": 11.0,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 264.0
+            },
+            {
+              "weight": 11.75,
+              "reps": 13,
+              "restSeconds": 90,
+              "volume": 305.5
+            }
+          ],
+          "bestSet": {
+            "weight": 11.75,
+            "reps": 13
+          },
+          "inventory": "paired",
+          "inventoryNote": "гантели"
+        },
+        {
+          "exerciseId": "journal-ex-hammer",
+          "name": "Молоток на бицепс",
+          "volume": 1080.0,
+          "workingWeight": 15.0,
+          "sets": [
+            {
+              "weight": 15.0,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 360.0
+            },
+            {
+              "weight": 15.0,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 360.0
+            },
+            {
+              "weight": 15.0,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 360.0
+            }
+          ],
+          "bestSet": {
+            "weight": 15.0,
+            "reps": 12
+          },
+          "inventory": "paired",
+          "inventoryNote": "гантели"
+        }
+      ],
+      "source": "journal-old"
+    },
+    {
+      "id": "journal-old-2026-08-15-9",
+      "workoutId": "journal-old-workout",
+      "workoutName": "Плечи",
+      "inventory": "paired",
+      "inventoryNote": "гантели",
+      "date": "2026-08-15",
+      "durationMin": 65,
+      "startedAt": null,
+      "finishedAt": 9,
+      "totalVolume": 5294.0,
+      "exercises": [
+        {
+          "exerciseId": "journal-ex-mid-delt",
+          "name": "Разведение на среднюю дельту",
+          "volume": 912.0,
+          "workingWeight": 13.0,
+          "sets": [
+            {
+              "weight": 12.5,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 300.0
+            },
+            {
+              "weight": 12.5,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 300.0
+            },
+            {
+              "weight": 13.0,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 312.0
+            }
+          ],
+          "bestSet": {
+            "weight": 13.0,
+            "reps": 12
+          },
+          "inventory": "paired",
+          "inventoryNote": "гантели"
+        },
+        {
+          "exerciseId": "journal-ex-rear-delt",
+          "name": "Разведение на заднюю дельту",
+          "volume": 1080.0,
+          "workingWeight": 15.0,
+          "sets": [
+            {
+              "weight": 15.0,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 360.0
+            },
+            {
+              "weight": 15.0,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 360.0
+            },
+            {
+              "weight": 15.0,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 360.0
+            }
+          ],
+          "bestSet": {
+            "weight": 15.0,
+            "reps": 12
+          },
+          "inventory": "paired",
+          "inventoryNote": "гантели"
+        },
+        {
+          "exerciseId": "journal-ex-front-press",
+          "name": "Жим на переднюю дельту",
+          "volume": 1164.0,
+          "workingWeight": 16.25,
+          "sets": [
+            {
+              "weight": 16.0,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 384.0
+            },
+            {
+              "weight": 16.25,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 390.0
+            },
+            {
+              "weight": 16.25,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 390.0
+            }
+          ],
+          "bestSet": {
+            "weight": 16.25,
+            "reps": 12
+          },
+          "inventory": "paired",
+          "inventoryNote": "гантели"
+        },
+        {
+          "exerciseId": "journal-ex-french",
+          "name": "Французский жим",
+          "volume": 968.0,
+          "workingWeight": 12.25,
+          "sets": [
+            {
+              "weight": 11.75,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 282.0
+            },
+            {
+              "weight": 12.25,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 294.0
+            },
+            {
+              "weight": 12.25,
+              "reps": 16,
+              "restSeconds": 90,
+              "volume": 392.0
+            }
+          ],
+          "bestSet": {
+            "weight": 12.25,
+            "reps": 16
+          },
+          "inventory": "paired",
+          "inventoryNote": "гантели"
+        },
+        {
+          "exerciseId": "journal-ex-hammer",
+          "name": "Молоток на бицепс",
+          "volume": 1170.0,
+          "workingWeight": 16.25,
+          "sets": [
+            {
+              "weight": 16.25,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 390.0
+            },
+            {
+              "weight": 16.25,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 390.0
+            },
+            {
+              "weight": 16.25,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 390.0
+            }
+          ],
+          "bestSet": {
+            "weight": 16.25,
+            "reps": 12
+          },
+          "inventory": "paired",
+          "inventoryNote": "гантели"
+        }
+      ],
+      "source": "journal-old"
+    },
+    {
+      "id": "journal-old-2026-08-17-10",
+      "workoutId": "journal-old-workout",
+      "workoutName": "Плечи",
+      "inventory": "paired",
+      "inventoryNote": "гантели",
+      "date": "2026-08-17",
+      "durationMin": 68,
+      "startedAt": null,
+      "finishedAt": 10,
+      "totalVolume": 5428.0,
+      "exercises": [
+        {
+          "exerciseId": "journal-ex-mid-delt",
+          "name": "Разведение на среднюю дельту",
+          "volume": 972.0,
+          "workingWeight": 13.5,
+          "sets": [
+            {
+              "weight": 13.5,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 324.0
+            },
+            {
+              "weight": 13.5,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 324.0
+            },
+            {
+              "weight": 13.5,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 324.0
+            }
+          ],
+          "bestSet": {
+            "weight": 13.5,
+            "reps": 12
+          },
+          "inventory": "paired",
+          "inventoryNote": "гантели"
+        },
+        {
+          "exerciseId": "journal-ex-rear-delt",
+          "name": "Разведение на заднюю дельту",
+          "volume": 1116.0,
+          "workingWeight": 16.0,
+          "sets": [
+            {
+              "weight": 15.0,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 360.0
+            },
+            {
+              "weight": 15.5,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 372.0
+            },
+            {
+              "weight": 16.0,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 384.0
+            }
+          ],
+          "bestSet": {
+            "weight": 16.0,
+            "reps": 12
+          },
+          "inventory": "paired",
+          "inventoryNote": "гантели"
+        },
+        {
+          "exerciseId": "journal-ex-front-press",
+          "name": "Жим на переднюю дельту",
+          "volume": 1170.0,
+          "workingWeight": 16.25,
+          "sets": [
+            {
+              "weight": 16.25,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 390.0
+            },
+            {
+              "weight": 16.25,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 390.0
+            },
+            {
+              "weight": 16.25,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 390.0
+            }
+          ],
+          "bestSet": {
+            "weight": 16.25,
+            "reps": 12
+          },
+          "inventory": "paired",
+          "inventoryNote": "гантели"
+        },
+        {
+          "exerciseId": "journal-ex-french",
+          "name": "Французский жим",
+          "volume": 1000.0,
+          "workingWeight": 12.5,
+          "sets": [
+            {
+              "weight": 12.5,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 300.0
+            },
+            {
+              "weight": 12.5,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 300.0
+            },
+            {
+              "weight": 12.5,
+              "reps": 16,
+              "restSeconds": 90,
+              "volume": 400.0
+            }
+          ],
+          "bestSet": {
+            "weight": 12.5,
+            "reps": 16
+          },
+          "inventory": "paired",
+          "inventoryNote": "гантели"
+        },
+        {
+          "exerciseId": "journal-ex-hammer",
+          "name": "Молоток на бицепс",
+          "volume": 1170.0,
+          "workingWeight": 16.25,
+          "sets": [
+            {
+              "weight": 16.25,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 390.0
+            },
+            {
+              "weight": 16.25,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 390.0
+            },
+            {
+              "weight": 16.25,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 390.0
+            }
+          ],
+          "bestSet": {
+            "weight": 16.25,
+            "reps": 12
+          },
+          "inventory": "paired",
+          "inventoryNote": "гантели"
+        }
+      ],
+      "source": "journal-old"
+    },
+    {
+      "id": "journal-old-2026-08-17-11",
+      "workoutId": "journal-old-workout",
+      "workoutName": "Плечи",
+      "inventory": "paired",
+      "inventoryNote": "гантели",
+      "date": "2026-08-17",
+      "durationMin": 68,
+      "startedAt": null,
+      "finishedAt": 11,
+      "totalVolume": 5492.5,
+      "exercises": [
+        {
+          "exerciseId": "journal-ex-mid-delt",
+          "name": "Разведение на среднюю дельту",
+          "volume": 924.0,
+          "workingWeight": 13.0,
+          "sets": [
+            {
+              "weight": 12.5,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 300.0
+            },
+            {
+              "weight": 13.0,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 312.0
+            },
+            {
+              "weight": 13.0,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 312.0
+            }
+          ],
+          "bestSet": {
+            "weight": 13.0,
+            "reps": 12
+          },
+          "inventory": "paired",
+          "inventoryNote": "гантели"
+        },
+        {
+          "exerciseId": "journal-ex-rear-delt",
+          "name": "Разведение на заднюю дельту",
+          "volume": 1248.0,
+          "workingWeight": 16.0,
+          "sets": [
+            {
+              "weight": 16.0,
+              "reps": 14,
+              "restSeconds": 90,
+              "volume": 448.0
+            },
+            {
+              "weight": 16.0,
+              "reps": 13,
+              "restSeconds": 90,
+              "volume": 416.0
+            },
+            {
+              "weight": 16.0,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 384.0
+            }
+          ],
+          "bestSet": {
+            "weight": 16.0,
+            "reps": 14
+          },
+          "inventory": "paired",
+          "inventoryNote": "гантели"
+        },
+        {
+          "exerciseId": "journal-ex-front-press",
+          "name": "Жим на переднюю дельту",
+          "volume": 1202.5,
+          "workingWeight": 16.25,
+          "sets": [
+            {
+              "weight": 16.25,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 390.0
+            },
+            {
+              "weight": 16.25,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 390.0
+            },
+            {
+              "weight": 16.25,
+              "reps": 13,
+              "restSeconds": 90,
+              "volume": 422.5
+            }
+          ],
+          "bestSet": {
+            "weight": 16.25,
+            "reps": 13
+          },
+          "inventory": "paired",
+          "inventoryNote": "гантели"
+        },
+        {
+          "exerciseId": "journal-ex-french",
+          "name": "Французский жим",
+          "volume": 948.0,
+          "workingWeight": 13.5,
+          "sets": [
+            {
+              "weight": 13.0,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 312.0
+            },
+            {
+              "weight": 13.0,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 312.0
+            },
+            {
+              "weight": 13.5,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 324.0
+            }
+          ],
+          "bestSet": {
+            "weight": 13.5,
+            "reps": 12
+          },
+          "inventory": "paired",
+          "inventoryNote": "гантели"
+        },
+        {
+          "exerciseId": "journal-ex-hammer",
+          "name": "Молоток на бицепс",
+          "volume": 1170.0,
+          "workingWeight": 16.25,
+          "sets": [
+            {
+              "weight": 16.25,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 390.0
+            },
+            {
+              "weight": 16.25,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 390.0
+            },
+            {
+              "weight": 16.25,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 390.0
+            }
+          ],
+          "bestSet": {
+            "weight": 16.25,
+            "reps": 12
+          },
+          "inventory": "paired",
+          "inventoryNote": "гантели"
+        }
+      ],
+      "source": "journal-old"
+    },
+    {
+      "id": "journal-old-2026-08-30-12",
+      "workoutId": "journal-old-workout",
+      "workoutName": "Плечи",
+      "inventory": "paired",
+      "inventoryNote": "гантели",
+      "date": "2026-08-30",
+      "durationMin": 74,
+      "startedAt": null,
+      "finishedAt": 12,
+      "totalVolume": 5693.0,
+      "exercises": [
+        {
+          "exerciseId": "journal-ex-mid-delt",
+          "name": "Разведение на среднюю дельту",
+          "volume": 876.0,
+          "workingWeight": 13.0,
+          "sets": [
+            {
+              "weight": 11.0,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 264.0
+            },
+            {
+              "weight": 12.5,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 300.0
+            },
+            {
+              "weight": 13.0,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 312.0
+            }
+          ],
+          "bestSet": {
+            "weight": 13.0,
+            "reps": 12
+          },
+          "inventory": "paired",
+          "inventoryNote": "гантели"
+        },
+        {
+          "exerciseId": "journal-ex-rear-delt",
+          "name": "Разведение на заднюю дельту",
+          "volume": 1311.0,
+          "workingWeight": 17.5,
+          "sets": [
+            {
+              "weight": 16.0,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 384.0
+            },
+            {
+              "weight": 16.75,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 402.0
+            },
+            {
+              "weight": 17.5,
+              "reps": 15,
+              "restSeconds": 90,
+              "volume": 525.0
+            }
+          ],
+          "bestSet": {
+            "weight": 17.5,
+            "reps": 15
+          },
+          "inventory": "paired",
+          "inventoryNote": "гантели"
+        },
+        {
+          "exerciseId": "journal-ex-front-press",
+          "name": "Жим на переднюю дельту",
+          "volume": 1295.0,
+          "workingWeight": 17.5,
+          "sets": [
+            {
+              "weight": 17.5,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 420.0
+            },
+            {
+              "weight": 17.5,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 420.0
+            },
+            {
+              "weight": 17.5,
+              "reps": 13,
+              "restSeconds": 90,
+              "volume": 455.0
+            }
+          ],
+          "bestSet": {
+            "weight": 17.5,
+            "reps": 13
+          },
+          "inventory": "paired",
+          "inventoryNote": "гантели"
+        },
+        {
+          "exerciseId": "journal-ex-french",
+          "name": "Французский жим",
+          "volume": 1005.0,
+          "workingWeight": 15.0,
+          "sets": [
+            {
+              "weight": 13.5,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 324.0
+            },
+            {
+              "weight": 13.5,
+              "reps": 13,
+              "restSeconds": 90,
+              "volume": 351.0
+            },
+            {
+              "weight": 15.0,
+              "reps": 11,
+              "restSeconds": 90,
+              "volume": 330.0
+            }
+          ],
+          "bestSet": {
+            "weight": 15.0,
+            "reps": 11
+          },
+          "inventory": "paired",
+          "inventoryNote": "гантели"
+        },
+        {
+          "exerciseId": "journal-ex-hammer",
+          "name": "Молоток на бицепс",
+          "volume": 1206.0,
+          "workingWeight": 16.75,
+          "sets": [
+            {
+              "weight": 16.75,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 402.0
+            },
+            {
+              "weight": 16.75,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 402.0
+            },
+            {
+              "weight": 16.75,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 402.0
+            }
+          ],
+          "bestSet": {
+            "weight": 16.75,
+            "reps": 12
+          },
+          "inventory": "paired",
+          "inventoryNote": "гантели"
+        }
+      ],
+      "source": "journal-old"
+    },
+    {
+      "id": "journal-old-2026-09-02-13",
+      "workoutId": "journal-old-workout",
+      "workoutName": "Плечи",
+      "inventory": "paired",
+      "inventoryNote": "гантели",
+      "date": "2026-09-02",
+      "durationMin": 51,
+      "startedAt": null,
+      "finishedAt": 13,
+      "totalVolume": 5633.0,
+      "exercises": [
+        {
+          "exerciseId": "journal-ex-mid-delt",
+          "name": "Разведение на среднюю дельту",
+          "volume": 962.0,
+          "workingWeight": 13.0,
+          "sets": [
+            {
+              "weight": 13.0,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 312.0
+            },
+            {
+              "weight": 13.0,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 312.0
+            },
+            {
+              "weight": 13.0,
+              "reps": 13,
+              "restSeconds": 90,
+              "volume": 338.0
+            }
+          ],
+          "bestSet": {
+            "weight": 13.0,
+            "reps": 13
+          },
+          "inventory": "paired",
+          "inventoryNote": "гантели"
+        },
+        {
+          "exerciseId": "journal-ex-rear-delt",
+          "name": "Разведение на заднюю дельту",
+          "volume": 1260.0,
+          "workingWeight": 17.5,
+          "sets": [
+            {
+              "weight": 17.5,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 420.0
+            },
+            {
+              "weight": 17.5,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 420.0
+            },
+            {
+              "weight": 17.5,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 420.0
+            }
+          ],
+          "bestSet": {
+            "weight": 17.5,
+            "reps": 12
+          },
+          "inventory": "paired",
+          "inventoryNote": "гантели"
+        },
+        {
+          "exerciseId": "journal-ex-front-press",
+          "name": "Жим на переднюю дельту",
+          "volume": 1365.0,
+          "workingWeight": 17.5,
+          "sets": [
+            {
+              "weight": 17.5,
+              "reps": 13,
+              "restSeconds": 90,
+              "volume": 455.0
+            },
+            {
+              "weight": 17.5,
+              "reps": 13,
+              "restSeconds": 90,
+              "volume": 455.0
+            },
+            {
+              "weight": 17.5,
+              "reps": 13,
+              "restSeconds": 90,
+              "volume": 455.0
+            }
+          ],
+          "bestSet": {
+            "weight": 17.5,
+            "reps": 13
+          },
+          "inventory": "paired",
+          "inventoryNote": "гантели"
+        },
+        {
+          "exerciseId": "journal-ex-french",
+          "name": "Французский жим",
+          "volume": 840.0,
+          "workingWeight": 15.0,
+          "sets": [
+            {
+              "weight": 15.0,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 360.0
+            },
+            {
+              "weight": 15.0,
+              "reps": 10,
+              "restSeconds": 90,
+              "volume": 300.0
+            },
+            {
+              "weight": 15.0,
+              "reps": 6,
+              "restSeconds": 90,
+              "volume": 180.0
+            }
+          ],
+          "bestSet": {
+            "weight": 15.0,
+            "reps": 12
+          },
+          "inventory": "paired",
+          "inventoryNote": "гантели"
+        },
+        {
+          "exerciseId": "journal-ex-hammer",
+          "name": "Молоток на бицепс",
+          "volume": 1206.0,
+          "workingWeight": 16.75,
+          "sets": [
+            {
+              "weight": 16.75,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 402.0
+            },
+            {
+              "weight": 16.75,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 402.0
+            },
+            {
+              "weight": 16.75,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 402.0
+            }
+          ],
+          "bestSet": {
+            "weight": 16.75,
+            "reps": 12
+          },
+          "inventory": "paired",
+          "inventoryNote": "гантели"
+        }
+      ],
+      "source": "journal-old"
+    },
+    {
+      "id": "journal-old-2026-09-19-14",
+      "workoutId": "journal-old-workout",
+      "workoutName": "Плечи",
+      "inventory": "paired",
+      "inventoryNote": "гантели",
+      "date": "2026-09-19",
+      "durationMin": 87,
+      "startedAt": null,
+      "finishedAt": 14,
+      "totalVolume": 5641.0,
+      "exercises": [
+        {
+          "exerciseId": "journal-ex-mid-delt",
+          "name": "Разведение на среднюю дельту",
+          "volume": 936.0,
+          "workingWeight": 13.5,
+          "sets": [
+            {
+              "weight": 12.5,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 300.0
+            },
+            {
+              "weight": 13.0,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 312.0
+            },
+            {
+              "weight": 13.5,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 324.0
+            }
+          ],
+          "bestSet": {
+            "weight": 13.5,
+            "reps": 12
+          },
+          "inventory": "paired",
+          "inventoryNote": "гантели"
+        },
+        {
+          "exerciseId": "journal-ex-rear-delt",
+          "name": "Разведение на заднюю дельту",
+          "volume": 1260.0,
+          "workingWeight": 17.5,
+          "sets": [
+            {
+              "weight": 17.5,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 420.0
+            },
+            {
+              "weight": 17.5,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 420.0
+            },
+            {
+              "weight": 17.5,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 420.0
+            }
+          ],
+          "bestSet": {
+            "weight": 17.5,
+            "reps": 12
+          },
+          "inventory": "paired",
+          "inventoryNote": "гантели"
+        },
+        {
+          "exerciseId": "journal-ex-front-press",
+          "name": "Жим на переднюю дельту",
+          "volume": 1225.0,
+          "workingWeight": 17.5,
+          "sets": [
+            {
+              "weight": 17.5,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 420.0
+            },
+            {
+              "weight": 17.5,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 420.0
+            },
+            {
+              "weight": 17.5,
+              "reps": 11,
+              "restSeconds": 90,
+              "volume": 385.0
+            }
+          ],
+          "bestSet": {
+            "weight": 17.5,
+            "reps": 12
+          },
+          "inventory": "paired",
+          "inventoryNote": "гантели"
+        },
+        {
+          "exerciseId": "journal-ex-french",
+          "name": "Французский жим",
+          "volume": 960.0,
+          "workingWeight": 15.0,
+          "sets": [
+            {
+              "weight": 15.0,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 360.0
+            },
+            {
+              "weight": 15.0,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 360.0
+            },
+            {
+              "weight": 15.0,
+              "reps": 8,
+              "restSeconds": 90,
+              "volume": 240.0
+            }
+          ],
+          "bestSet": {
+            "weight": 15.0,
+            "reps": 12
+          },
+          "inventory": "paired",
+          "inventoryNote": "гантели"
+        },
+        {
+          "exerciseId": "journal-ex-hammer",
+          "name": "Молоток на бицепс",
+          "volume": 1260.0,
+          "workingWeight": 17.5,
+          "sets": [
+            {
+              "weight": 17.5,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 420.0
+            },
+            {
+              "weight": 17.5,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 420.0
+            },
+            {
+              "weight": 17.5,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 420.0
+            }
+          ],
+          "bestSet": {
+            "weight": 17.5,
+            "reps": 12
+          },
+          "inventory": "paired",
+          "inventoryNote": "гантели"
+        }
+      ],
+      "source": "journal-old"
+    },
+    {
+      "id": "journal-old-2026-09-21-15",
+      "workoutId": "journal-old-workout",
+      "workoutName": "Плечи",
+      "inventory": "paired",
+      "inventoryNote": "гантели",
+      "date": "2026-09-21",
+      "durationMin": 62,
+      "startedAt": null,
+      "finishedAt": 15,
+      "totalVolume": 5683.0,
+      "exercises": [
+        {
+          "exerciseId": "journal-ex-mid-delt",
+          "name": "Разведение на среднюю дельту",
+          "volume": 978.0,
+          "workingWeight": 13.75,
+          "sets": [
+            {
+              "weight": 13.5,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 324.0
+            },
+            {
+              "weight": 13.5,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 324.0
+            },
+            {
+              "weight": 13.75,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 330.0
+            }
+          ],
+          "bestSet": {
+            "weight": 13.75,
+            "reps": 12
+          },
+          "inventory": "paired",
+          "inventoryNote": "гантели"
+        },
+        {
+          "exerciseId": "journal-ex-rear-delt",
+          "name": "Разведение на заднюю дельту",
+          "volume": 1260.0,
+          "workingWeight": 17.5,
+          "sets": [
+            {
+              "weight": 17.5,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 420.0
+            },
+            {
+              "weight": 17.5,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 420.0
+            },
+            {
+              "weight": 17.5,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 420.0
+            }
+          ],
+          "bestSet": {
+            "weight": 17.5,
+            "reps": 12
+          },
+          "inventory": "paired",
+          "inventoryNote": "гантели"
+        },
+        {
+          "exerciseId": "journal-ex-front-press",
+          "name": "Жим на переднюю дельту",
+          "volume": 1225.0,
+          "workingWeight": 17.5,
+          "sets": [
+            {
+              "weight": 17.5,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 420.0
+            },
+            {
+              "weight": 17.5,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 420.0
+            },
+            {
+              "weight": 17.5,
+              "reps": 11,
+              "restSeconds": 90,
+              "volume": 385.0
+            }
+          ],
+          "bestSet": {
+            "weight": 17.5,
+            "reps": 12
+          },
+          "inventory": "paired",
+          "inventoryNote": "гантели"
+        },
+        {
+          "exerciseId": "journal-ex-french",
+          "name": "Французский жим",
+          "volume": 960.0,
+          "workingWeight": 15.0,
+          "sets": [
+            {
+              "weight": 15.0,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 360.0
+            },
+            {
+              "weight": 15.0,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 360.0
+            },
+            {
+              "weight": 15.0,
+              "reps": 8,
+              "restSeconds": 90,
+              "volume": 240.0
+            }
+          ],
+          "bestSet": {
+            "weight": 15.0,
+            "reps": 12
+          },
+          "inventory": "paired",
+          "inventoryNote": "гантели"
+        },
+        {
+          "exerciseId": "journal-ex-hammer",
+          "name": "Молоток на бицепс",
+          "volume": 1260.0,
+          "workingWeight": 17.5,
+          "sets": [
+            {
+              "weight": 17.5,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 420.0
+            },
+            {
+              "weight": 17.5,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 420.0
+            },
+            {
+              "weight": 17.5,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 420.0
+            }
+          ],
+          "bestSet": {
+            "weight": 17.5,
+            "reps": 12
+          },
+          "inventory": "paired",
+          "inventoryNote": "гантели"
+        }
+      ],
+      "source": "journal-old"
+    },
+    {
+      "id": "journal-old-2026-09-26-16",
+      "workoutId": "journal-old-workout",
+      "workoutName": "Плечи",
+      "inventory": "paired",
+      "inventoryNote": "гантели",
+      "date": "2026-09-26",
+      "durationMin": 96,
+      "startedAt": null,
+      "finishedAt": 16,
+      "totalVolume": 5844.0,
+      "exercises": [
+        {
+          "exerciseId": "journal-ex-mid-delt",
+          "name": "Разведение на среднюю дельту",
+          "volume": 996.0,
+          "workingWeight": 14.25,
+          "sets": [
+            {
+              "weight": 13.5,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 324.0
+            },
+            {
+              "weight": 13.75,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 330.0
+            },
+            {
+              "weight": 14.25,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 342.0
+            }
+          ],
+          "bestSet": {
+            "weight": 14.25,
+            "reps": 12
+          },
+          "inventory": "paired",
+          "inventoryNote": "гантели"
+        },
+        {
+          "exerciseId": "journal-ex-rear-delt",
+          "name": "Разведение на заднюю дельту",
+          "volume": 1296.0,
+          "workingWeight": 18.0,
+          "sets": [
+            {
+              "weight": 18.0,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 432.0
+            },
+            {
+              "weight": 18.0,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 432.0
+            },
+            {
+              "weight": 18.0,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 432.0
+            }
+          ],
+          "bestSet": {
+            "weight": 18.0,
+            "reps": 12
+          },
+          "inventory": "paired",
+          "inventoryNote": "гантели"
+        },
+        {
+          "exerciseId": "journal-ex-front-press",
+          "name": "Жим на переднюю дельту",
+          "volume": 1296.0,
+          "workingWeight": 18.0,
+          "sets": [
+            {
+              "weight": 18.0,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 432.0
+            },
+            {
+              "weight": 18.0,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 432.0
+            },
+            {
+              "weight": 18.0,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 432.0
+            }
+          ],
+          "bestSet": {
+            "weight": 18.0,
+            "reps": 12
+          },
+          "inventory": "paired",
+          "inventoryNote": "гантели"
+        },
+        {
+          "exerciseId": "journal-ex-french",
+          "name": "Французский жим",
+          "volume": 960.0,
+          "workingWeight": 15.0,
+          "sets": [
+            {
+              "weight": 15.0,
+              "reps": 10,
+              "restSeconds": 90,
+              "volume": 300.0
+            },
+            {
+              "weight": 15.0,
+              "reps": 10,
+              "restSeconds": 90,
+              "volume": 300.0
+            },
+            {
+              "weight": 15.0,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 360.0
+            }
+          ],
+          "bestSet": {
+            "weight": 15.0,
+            "reps": 12
+          },
+          "inventory": "paired",
+          "inventoryNote": "гантели"
+        },
+        {
+          "exerciseId": "journal-ex-hammer",
+          "name": "Молоток на бицепс",
+          "volume": 1296.0,
+          "workingWeight": 18.0,
+          "sets": [
+            {
+              "weight": 18.0,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 432.0
+            },
+            {
+              "weight": 18.0,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 432.0
+            },
+            {
+              "weight": 18.0,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 432.0
+            }
+          ],
+          "bestSet": {
+            "weight": 18.0,
+            "reps": 12
+          },
+          "inventory": "paired",
+          "inventoryNote": "гантели"
+        }
+      ],
+      "source": "journal-old"
+    },
+    {
+      "id": "journal-old-2026-12-16-17",
+      "workoutId": "journal-old-workout",
+      "workoutName": "Плечи",
+      "inventory": "paired",
+      "inventoryNote": "гантели",
+      "date": "2026-12-16",
+      "durationMin": 76,
+      "startedAt": null,
+      "finishedAt": 17,
+      "totalVolume": 5136.0,
+      "exercises": [
+        {
+          "exerciseId": "journal-ex-mid-delt",
+          "name": "Разведение на среднюю дельту",
+          "volume": 864.0,
+          "workingWeight": 13.5,
+          "sets": [
+            {
+              "weight": 10.0,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 240.0
+            },
+            {
+              "weight": 12.5,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 300.0
+            },
+            {
+              "weight": 13.5,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 324.0
+            }
+          ],
+          "bestSet": {
+            "weight": 13.5,
+            "reps": 12
+          },
+          "inventory": "paired",
+          "inventoryNote": "гантели"
+        },
+        {
+          "exerciseId": "journal-ex-rear-delt",
+          "name": "Разведение на заднюю дельту",
+          "volume": 1068.0,
+          "workingWeight": 16.0,
+          "sets": [
+            {
+              "weight": 13.5,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 324.0
+            },
+            {
+              "weight": 15.0,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 360.0
+            },
+            {
+              "weight": 16.0,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 384.0
+            }
+          ],
+          "bestSet": {
+            "weight": 16.0,
+            "reps": 12
+          },
+          "inventory": "paired",
+          "inventoryNote": "гантели"
+        },
+        {
+          "exerciseId": "journal-ex-front-press",
+          "name": "Жим на переднюю дельту",
+          "volume": 1152.0,
+          "workingWeight": 16.0,
+          "sets": [
+            {
+              "weight": 16.0,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 384.0
+            },
+            {
+              "weight": 16.0,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 384.0
+            },
+            {
+              "weight": 16.0,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 384.0
+            }
+          ],
+          "bestSet": {
+            "weight": 16.0,
+            "reps": 12
+          },
+          "inventory": "paired",
+          "inventoryNote": "гантели"
+        },
+        {
+          "exerciseId": "journal-ex-french",
+          "name": "Французский жим",
+          "volume": 900.0,
+          "workingWeight": 12.5,
+          "sets": [
+            {
+              "weight": 12.5,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 300.0
+            },
+            {
+              "weight": 12.5,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 300.0
+            },
+            {
+              "weight": 12.5,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 300.0
+            }
+          ],
+          "bestSet": {
+            "weight": 12.5,
+            "reps": 12
+          },
+          "inventory": "paired",
+          "inventoryNote": "гантели"
+        },
+        {
+          "exerciseId": "journal-ex-hammer",
+          "name": "Молоток на бицепс",
+          "volume": 1152.0,
+          "workingWeight": 16.0,
+          "sets": [
+            {
+              "weight": 16.0,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 384.0
+            },
+            {
+              "weight": 16.0,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 384.0
+            },
+            {
+              "weight": 16.0,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 384.0
+            }
+          ],
+          "bestSet": {
+            "weight": 16.0,
+            "reps": 12
+          },
+          "inventory": "paired",
+          "inventoryNote": "гантели"
+        }
+      ],
+      "source": "journal-old"
+    },
+    {
+      "id": "journal-old-2026-12-21-18",
+      "workoutId": "journal-old-workout",
+      "workoutName": "Плечи",
+      "inventory": "paired",
+      "inventoryNote": "гантели",
+      "date": "2026-12-21",
+      "durationMin": 71,
+      "startedAt": null,
+      "finishedAt": 18,
+      "totalVolume": 5432.0,
+      "exercises": [
+        {
+          "exerciseId": "journal-ex-mid-delt",
+          "name": "Разведение на среднюю дельту",
+          "volume": 972.0,
+          "workingWeight": 13.5,
+          "sets": [
+            {
+              "weight": 13.5,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 324.0
+            },
+            {
+              "weight": 13.5,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 324.0
+            },
+            {
+              "weight": 13.5,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 324.0
+            }
+          ],
+          "bestSet": {
+            "weight": 13.5,
+            "reps": 12
+          },
+          "inventory": "paired",
+          "inventoryNote": "гантели"
+        },
+        {
+          "exerciseId": "journal-ex-rear-delt",
+          "name": "Разведение на заднюю дельту",
+          "volume": 1158.0,
+          "workingWeight": 16.25,
+          "sets": [
+            {
+              "weight": 16.0,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 384.0
+            },
+            {
+              "weight": 16.0,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 384.0
+            },
+            {
+              "weight": 16.25,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 390.0
+            }
+          ],
+          "bestSet": {
+            "weight": 16.25,
+            "reps": 12
+          },
+          "inventory": "paired",
+          "inventoryNote": "гантели"
+        },
+        {
+          "exerciseId": "journal-ex-front-press",
+          "name": "Жим на переднюю дельту",
+          "volume": 1170.0,
+          "workingWeight": 16.25,
+          "sets": [
+            {
+              "weight": 16.25,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 390.0
+            },
+            {
+              "weight": 16.25,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 390.0
+            },
+            {
+              "weight": 16.25,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 390.0
+            }
+          ],
+          "bestSet": {
+            "weight": 16.25,
+            "reps": 12
+          },
+          "inventory": "paired",
+          "inventoryNote": "гантели"
+        },
+        {
+          "exerciseId": "journal-ex-french",
+          "name": "Французский жим",
+          "volume": 962.0,
+          "workingWeight": 13.5,
+          "sets": [
+            {
+              "weight": 12.5,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 300.0
+            },
+            {
+              "weight": 13.0,
+              "reps": 13,
+              "restSeconds": 90,
+              "volume": 338.0
+            },
+            {
+              "weight": 13.5,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 324.0
+            }
+          ],
+          "bestSet": {
+            "weight": 13.5,
+            "reps": 12
+          },
+          "inventory": "paired",
+          "inventoryNote": "гантели"
+        },
+        {
+          "exerciseId": "journal-ex-hammer",
+          "name": "Молоток на бицепс",
+          "volume": 1170.0,
+          "workingWeight": 16.25,
+          "sets": [
+            {
+              "weight": 16.25,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 390.0
+            },
+            {
+              "weight": 16.25,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 390.0
+            },
+            {
+              "weight": 16.25,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 390.0
+            }
+          ],
+          "bestSet": {
+            "weight": 16.25,
+            "reps": 12
+          },
+          "inventory": "paired",
+          "inventoryNote": "гантели"
+        }
+      ],
+      "source": "journal-old"
+    },
+    {
+      "id": "journal-old-2026-12-27-19",
+      "workoutId": "journal-old-workout",
+      "workoutName": "Плечи",
+      "inventory": "paired",
+      "inventoryNote": "гантели",
+      "date": "2026-12-27",
+      "durationMin": 72,
+      "startedAt": null,
+      "finishedAt": 19,
+      "totalVolume": 5652.0,
+      "exercises": [
+        {
+          "exerciseId": "journal-ex-mid-delt",
+          "name": "Разведение на среднюю дельту",
+          "volume": 1002.0,
+          "workingWeight": 14.25,
+          "sets": [
+            {
+              "weight": 13.75,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 330.0
+            },
+            {
+              "weight": 13.75,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 330.0
+            },
+            {
+              "weight": 14.25,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 342.0
+            }
+          ],
+          "bestSet": {
+            "weight": 14.25,
+            "reps": 12
+          },
+          "inventory": "paired",
+          "inventoryNote": "гантели"
+        },
+        {
+          "exerciseId": "journal-ex-rear-delt",
+          "name": "Разведение на заднюю дельту",
+          "volume": 1194.0,
+          "workingWeight": 16.75,
+          "sets": [
+            {
+              "weight": 16.25,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 390.0
+            },
+            {
+              "weight": 16.75,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 402.0
+            },
+            {
+              "weight": 16.75,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 402.0
+            }
+          ],
+          "bestSet": {
+            "weight": 16.75,
+            "reps": 12
+          },
+          "inventory": "paired",
+          "inventoryNote": "гантели"
+        },
+        {
+          "exerciseId": "journal-ex-front-press",
+          "name": "Жим на переднюю дельту",
+          "volume": 1206.0,
+          "workingWeight": 16.75,
+          "sets": [
+            {
+              "weight": 16.75,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 402.0
+            },
+            {
+              "weight": 16.75,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 402.0
+            },
+            {
+              "weight": 16.75,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 402.0
+            }
+          ],
+          "bestSet": {
+            "weight": 16.75,
+            "reps": 12
+          },
+          "inventory": "paired",
+          "inventoryNote": "гантели"
+        },
+        {
+          "exerciseId": "journal-ex-french",
+          "name": "Французский жим",
+          "volume": 1044.0,
+          "workingWeight": 15.0,
+          "sets": [
+            {
+              "weight": 14.25,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 342.0
+            },
+            {
+              "weight": 14.25,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 342.0
+            },
+            {
+              "weight": 15.0,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 360.0
+            }
+          ],
+          "bestSet": {
+            "weight": 15.0,
+            "reps": 12
+          },
+          "inventory": "paired",
+          "inventoryNote": "гантели"
+        },
+        {
+          "exerciseId": "journal-ex-hammer",
+          "name": "Молоток на бицепс",
+          "volume": 1206.0,
+          "workingWeight": 16.75,
+          "sets": [
+            {
+              "weight": 16.75,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 402.0
+            },
+            {
+              "weight": 16.75,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 402.0
+            },
+            {
+              "weight": 16.75,
+              "reps": 12,
+              "restSeconds": 90,
+              "volume": 402.0
+            }
+          ],
+          "bestSet": {
+            "weight": 16.75,
+            "reps": 12
+          },
+          "inventory": "paired",
+          "inventoryNote": "гантели"
+        }
+      ],
+      "source": "journal-old"
+    }
+  ]
+}
