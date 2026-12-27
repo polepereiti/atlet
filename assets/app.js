@@ -349,7 +349,7 @@
       </section>
       <p class="tiny" style="margin-top:18px">
         <button class="linkish" data-act="refresh-app">Обновить с сайта</button>
-        · сборка 14
+        · сборка 17
       </p>
     `;
   }
