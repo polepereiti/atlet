@@ -1,4 +1,4 @@
-const CACHE_NAME = "atlet-v10";
+const CACHE_NAME = "atlet-v11";
 const ASSETS = [
   "./",
   "./index.html",
@@ -22,10 +22,25 @@ const ASSETS = [
   "./assets/icons/icon-512.png"
 ];
 
+function cacheKey(request) {
+  const url = new URL(typeof request === "string" ? request : request.url, self.location.href);
+  url.searchParams.delete("update");
+  return url.toString();
+}
+
+function networkFetch(request) {
+  return fetch(request, { cache: "no-store" });
+}
+
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) =>
-      Promise.all(ASSETS.map((url) => cache.add(url).catch(() => null)))
+      Promise.all(ASSETS.map((url) =>
+        networkFetch(url).then((response) => {
+          if (response && response.ok) return cache.put(url, response);
+          return null;
+        }).catch(() => null)
+      ))
     ).then(() => self.skipWaiting())
   );
 });
@@ -39,17 +54,23 @@ self.addEventListener("activate", (event) => {
 });
 
 function fetchAndStore(request) {
-  return fetch(request).then((response) => {
+  return networkFetch(request).then((response) => {
     if (response && response.ok) {
       const copy = response.clone();
-      const clean = new URL(request.url);
-      clean.searchParams.delete("update");
-      caches.open(CACHE_NAME).then((cache) => cache.put(clean.toString(), copy));
+      caches.open(CACHE_NAME).then((cache) => cache.put(cacheKey(request), copy));
     }
     return response;
-  }).catch(() => {
-    if (request.mode === "navigate") return caches.match("./index.html");
-    return caches.match(request);
+  }).catch(() => matchCached(request));
+}
+
+function matchCached(request) {
+  return caches.match(cacheKey(request)).then((cached) => {
+    if (cached) return cached;
+    return caches.match(request, { ignoreSearch: true }).then((fallback) => {
+      if (fallback) return fallback;
+      if (request.mode === "navigate") return caches.match("./index.html");
+      return undefined;
+    });
   });
 }
 
@@ -58,16 +79,9 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
   if (url.pathname.endsWith("/sw.js")) return;
-  const bypass = url.searchParams.has("update")
-    || event.request.cache === "reload"
-    || event.request.cache === "no-store";
-  if (bypass) {
-    event.respondWith(fetchAndStore(event.request));
-    return;
-  }
   const appShell = url.pathname.endsWith("/")
     || /\.(html|js|css|json|webmanifest)$/.test(url.pathname);
-  if (appShell) {
+  if (appShell || url.searchParams.has("update") || url.searchParams.has("v")) {
     event.respondWith(fetchAndStore(event.request));
     return;
   }

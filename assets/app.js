@@ -348,6 +348,7 @@
       </section>
       <p class="tiny" style="margin-top:18px">
         <button class="linkish" data-act="refresh-app">Обновить с сайта</button>
+        · сборка 11
       </p>
     `;
   }
@@ -1467,6 +1468,12 @@
         const keys = await caches.keys();
         await Promise.all(keys.map((k) => caches.delete(k)));
       }
+      await Promise.all([
+        fetch("./index.html", { cache: "reload" }),
+        fetch("./assets/app.js", { cache: "reload" }),
+        fetch("./assets/app.css", { cache: "reload" }),
+        fetch("./sw.js", { cache: "reload" }),
+      ]);
     } catch {}
     location.replace("./index.html?update=" + Date.now());
   }
@@ -1511,8 +1518,19 @@
   importOldJournal();
 
   if ("serviceWorker" in navigator) {
+    let refreshing = false;
+    navigator.serviceWorker.addEventListener("controllerchange", () => {
+      if (refreshing) return;
+      refreshing = true;
+      location.reload();
+    });
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("./sw.js").then((reg) => reg.update()).catch(() => {});
+      navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" }).then((reg) => {
+        reg.update();
+        document.addEventListener("visibilitychange", () => {
+          if (document.visibilityState === "visible") reg.update();
+        });
+      }).catch(() => {});
     });
   }
 })();
